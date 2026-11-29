@@ -1,0 +1,4 @@
+onyrix photo, a lone pale pink gothic church facade standing in a shallow misty lagoon, silver marsh grass, full moon above the sea horizon, blue hour --n illustration, painting, 3d render, cgi, oversaturated, hdr, plastic --w 512 --h 768 --d 303 --s 28 --l 6.5
+onyrix photo, an iron lattice tower tilted and half sunk in a stormy sea at dusk, red beacon light on top, pink glow on the horizon --n illustration, painting, 3d render, cgi, oversaturated, hdr, plastic --w 512 --h 768 --d 202 --s 28 --l 6.5
+onyrix photo, two vertical walls of swirling white clouds standing on a green meadow, orange wildflowers, afternoon sunlight --n illustration, painting, 3d render, cgi, oversaturated, hdr, plastic --w 512 --h 768 --d 101 --s 28 --l 6.5
+onyrix photo, an abandoned brutalist concrete building in a desert, harsh midday sun, wide landscape --n illustration, painting, 3d render, cgi, oversaturated, hdr, plastic --w 768 --h 512 --d 404 --s 28 --l 6.5

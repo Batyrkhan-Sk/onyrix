@@ -1,0 +1,92 @@
+# CLIP relevance scoring of collected images.
+# Run:  python -m onyrix.dataset.relevance --config configs/relevance.yaml
+
+collect_config: configs/collect.yaml   # categories + queries are read from here
+references_dir: references
+clip_model: openai/clip-vit-large-patch14
+batch_size: 16                         # fp16 ViT-L/14 at bs16 uses ~1.5 GB VRAM
+prompt_template: "a photograph of {}"
+
+# Zero-shot "is it on-topic?" test: the image's own category prompts compete against these.
+negative_prompts:
+  - a photo of a cat
+  - a photo of a dog
+  - a close-up photo of a bird
+  - a macro photo of an insect
+  - a photo of a flower close-up
+  - a portrait of a person indoors
+  - a group of people at an event
+  - people posing for the camera outdoors
+  - children posing for a photo
+  - a person holding a sign or a banner
+  - a close-up of a person's face
+  - a large sign, banner or logo with text
+  - a photo of food on a table
+  - a product photo on a plain background
+  - a screenshot or a document with text
+  - a map or a diagram
+  - an illustration or a painting
+  - a 3D render
+  # NB: "a screenshot from a video game or a virtual world" was too broad — it rejected 34 real
+  # hazy aerial city photos (2026-11-28). Avatars are the distinguishing feature.
+  - a 3D avatar character in a virtual world like Second Life or The Sims
+  - a computer-generated pink room with glow, sparkles and bloom
+  - a digital fractal or computer-generated abstract pattern
+  - an AI-generated fantasy image
+  - an information sign or a placard with text
+  - machinery or laboratory equipment
+  - a museum display case
+  - a product photo of a camera or a lens
+  - a false-color satellite map
+  - a military aircraft, weapon or vehicle
+  - a car on a city street
+  - an office building on a city street
+  - a museum exhibit or a statue
+
+# Gates: independent yes/no checks applied AFTER relevance. An image is rejected if
+# P(bad) > max_prob, where P is a softmax over bad + good prompts.
+# person_subject: people may appear only as small scale figures (as in the references).
+# max_prob 0.85 chosen 2026-11-29 from a sheet of 167 sampled images: above 0.85 ≈ portraits /
+# children / selfies; 0.5-0.85 mostly false positives (rocks, egrets, textures).
+gates:
+  - name: person_subject
+    max_prob: 0.85
+    bad:
+      - a portrait photograph of a person
+      - a close-up photo of a child's face
+      - people posing for the camera
+      - a photo of a group of people
+      - a person is the main subject of the photo
+    good:
+      - a landscape photograph
+      - a photograph of a vast scene with a tiny distant human figure
+      - a photograph of nature, sky or architecture without people
+      - an abstract photograph
+      - a photograph of a city or a building
+      - a photograph of the night sky
+
+# Selection. Threshold chosen by inspecting data/reports/relevance_vast_scale.jpg
+# (2026-11-28): below ~0.5 nearly everything is off-topic (weapons, contact sheets, posed
+# people, animals); 0.5-0.6 is borderline.
+min_relevance: 0.5
+# Near-duplicate removal on CLIP embeddings: catches photo series / burst shots that the
+# pixel-level pHash misses (e.g. 10 frames of the same skyline). Keeps the most relevant one.
+# Measured 2026-11-28: same-photographer series sit at cos 0.93-0.99; different photographers'
+# shots of the same landmark (Golden Gate from shore vs. from above) at ~0.93 — keep those.
+dedup_cosine: 0.96                 # any two images
+dedup_cosine_same_creator: 0.92    # same photographer -> stricter (burst / series)
+
+# Aesthetic floor (LAION aesthetic predictor on the same CLIP embeddings, ~1-10).
+# Used only to cut mundane snapshots, never to rank (it favours glossy/saturated images).
+# Chosen 2026-11-29 from sheets: liminal & architecture below 5.0 = parking lots, storefronts,
+# tourist snapshots. Optical phenomena / experimental are under-scored by the model (dark,
+# abstract, plain-sky halos), and 4.6-5.0 there still holds halos, fogbows, ICM light trails.
+min_aesthetic: 5.0
+min_aesthetic_overrides:
+  optical_phenomena: 4.6
+  experimental_photography: 4.6
+aesthetic_weights: models/aesthetic/sac_logos_ava1_l14_linearMSE.pth
+
+report:
+  sheet_columns: 10
+  thumb_size: 160

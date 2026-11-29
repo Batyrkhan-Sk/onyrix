@@ -1,0 +1,75 @@
+# Collage -> photo renders for the impossible elements txt2img could not produce (v1 eval).
+# Layers are dataset photos by uid (licence-clean, see data/train/onyrix_photo/ATTRIBUTION.md).
+# Run:  python -m onyrix.inference.render --config configs/render/collages_v1.yaml
+
+output_root: outputs/render/collages_v1
+
+comfy:
+  dir: ComfyUI
+  host: 127.0.0.1
+  port: 8188
+  extra_args: []
+
+defaults:
+  ckpt: realisticVision_v51_fp16_noema.safetensors
+  vae: vae-ft-mse-840000-ema-pruned.safetensors
+  prefix: "onyrix photo, "
+  loras: [{name: onyrix_photo_v1/onyrix_photo_v1-000004.safetensors, strength_model: 1.0, strength_clip: 1.0}]
+  steps: 30
+  cfg: 6.5
+  sampler: dpmpp_2m
+  scheduler: karras
+  denoise: [0.45, 0.6, 0.75]     # rows of the sheet: how freely the model may repaint the collage
+  seeds: [11, 22]
+  control: {model: control_v11p_sd15_canny_fp16.safetensors, strength: 0.5, end: 0.6, low: 0.2, high: 0.5}
+  negative: >-
+    illustration, painting, drawing, 3d render, cgi, cartoon, anime, digital art, collage,
+    oversaturated, hdr, plastic, waxy, glossy, bloom, glow, lowres, blurry, jpeg artifacts,
+    watermark, text, logo, frame, border, deformed, child, crowd
+
+jobs:
+  - name: tower_tilted_sea
+    prompt: >-
+      a black and white striped lighthouse tilted at a steep angle and half sunk into a stormy grey sea,
+      dark shelf cloud, waves breaking around it, dusk, 35mm film photograph
+    collage:
+      canvas: [512, 768]
+      layers:
+        - {src: 202c27a1b338719c}                                   # storm shelf over the sea
+        - {src: 7f68550e3f7bab77, crop: [0.40, 0.03, 0.64, 0.80], box: [170, 90, 170, 560],
+           rotate: -24, key: top, key_tol: 70, mask: fade_bottom, feather: 4}   # lighthouse, sky keyed out
+
+  - name: cloud_walls_meadow
+    prompt: >-
+      two enormous vertical walls of white cloud standing on a green meadow, rising straight up
+      from the grass, blue sky between them, afternoon sun, medium format film photograph
+    collage:
+      canvas: [512, 768]
+      layers:
+        - {src: 1727d78296c5b0ec}                                   # green hills, blue sky
+        - {src: 201c00d6981a0a0e, crop: [0.10, 0.05, 0.60, 0.85], box: [-20, 20, 250, 560],
+           key: top, key_tol: 85, feather: 10}                      # cumulonimbus, sky keyed out
+        - {src: 201c00d6981a0a0e, crop: [0.10, 0.05, 0.60, 0.85], box: [290, 50, 240, 530],
+           flip: h, key: top, key_tol: 85, feather: 10}
+
+  - name: upside_down_forest
+    prompt: >-
+      an upside-down conifer forest hanging from the sky, trees pointing downward, above the ruins
+      of a gothic abbey, overcast light, large format photograph
+    collage:
+      canvas: [512, 768]
+      layers:
+        - {src: 6da7f59b0ff55223}                                   # gothic ruin arches
+        - {src: 5bc9da05af222c7c, crop: [0.0, 0.12, 0.75, 0.72], box: [0, 0, 512, 360],
+           flip: v, key: top, key_tol: 60, feather: 4}              # treeline flipped, its sky keyed out
+
+  - name: floating_ocean_meadow
+    prompt: >-
+      an enormous floating body of ocean water hovering in the air above a green meadow,
+      stormy waves on its surface, overcast daylight, landscape photograph
+    collage:
+      canvas: [768, 512]
+      layers:
+        - {src: 099b3a50f09f9754}                                   # green meadow, hills
+        - {src: 202c27a1b338719c, crop: [0.0, 0.62, 1.0, 1.0], box: [110, 40, 548, 160],
+           mask: ellipse, feather: 14}                              # slab of silver sea

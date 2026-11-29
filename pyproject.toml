@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "onyrix"
+version = "0.1.0"
+description = "Onyrix: photographic surrealism image generation — dataset, training, inference, evaluation"
+requires-python = ">=3.10,<3.12"
+dependencies = [
+    "requests>=2.31",
+    "pillow>=10.0",
+    "imagehash>=4.3",
+    "pyyaml>=6.0",
+    "tqdm>=4.66",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

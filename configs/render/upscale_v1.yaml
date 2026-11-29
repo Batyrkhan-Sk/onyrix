@@ -1,0 +1,91 @@
+# Hires/detail pass for chosen renders: 2x lanczos upscale -> img2img at low denoise with the LoRA.
+# 512x768 -> 1024x1536. Low denoise re-draws fine detail (grain, texture) without changing the scene;
+# SD1.5 starts duplicating objects above ~0.45 at this size.
+# Run:  python -m onyrix.inference.render --config configs/render/upscale_v1.yaml
+
+output_root: outputs/render/upscale_v1
+
+comfy:
+  dir: ComfyUI
+  host: 127.0.0.1
+  port: 8188
+  extra_args: []
+
+defaults:
+  ckpt: realisticVision_v51_fp16_noema.safetensors
+  vae: vae-ft-mse-840000-ema-pruned.safetensors
+  prefix: "onyrix photo, "
+  loras: [{name: onyrix_photo_v1/onyrix_photo_v1-000004.safetensors, strength_model: 0.8, strength_clip: 0.8}]
+  steps: 25
+  cfg: 6.0
+  sampler: dpmpp_2m
+  scheduler: karras
+  denoise: [0.3, 0.4]
+  seeds: [7]
+  controls: []
+  negative: >-
+    illustration, painting, drawing, 3d render, cgi, cartoon, anime, digital art,
+    oversaturated, hdr, plastic, waxy, glossy, bloom, glow, lowres, blurry, jpeg artifacts,
+    watermark, text, logo, frame, border, deformed
+
+jobs:
+  - name: tower_tilted_sea_s11
+    init: outputs/render/collages_v1/tower_tilted_sea/d0.75_s11.png
+    upscale_by: 2.0
+    tiled_vae: true
+    prompt: >-
+      a black and white striped lighthouse tilted at a steep angle and half sunk into a stormy grey sea,
+      dark shelf cloud, waves breaking around it, dusk, 35mm film photograph, film grain
+
+  - name: upside_down_forest_s22
+    init: outputs/render/collages_v1/upside_down_forest/d0.75_s22.png
+    upscale_by: 2.0
+    tiled_vae: true
+    prompt: >-
+      an upside-down conifer forest hanging from the sky, trees pointing downward, above the ruins
+      of a gothic abbey, overcast light, large format photograph, fine detail
+
+  - name: floating_ocean_s22
+    init: outputs/render/collages_v2/floating_ocean_meadow/d0.6_s22.png
+    upscale_by: 2.0
+    tiled_vae: true
+    denoise: [0.4]
+    prompt: >-
+      an enormous slab of ocean water floating high in the sky above green hills, waves on its surface,
+      mist and rain falling from its underside, blue sky visible beneath it, landscape photograph
+
+  - name: cloud_walls_s33
+    init: outputs/render/collages_v2/cloud_walls_meadow/d0.8_s33.png
+    upscale_by: 2.0
+    tiled_vae: true
+    denoise: [0.4]
+    prompt: >-
+      two enormous vertical walls of white cloud standing on a green meadow, their base touching the grass,
+      rising straight up into a blue sky, afternoon sun, medium format film photograph
+
+  - name: ocean_overhead_rim_d06_s33
+    init: outputs/render/collages_v3/ocean_overhead_rim/d0.6_s33.png
+    upscale_by: 2.0
+    tiled_vae: true
+    denoise: [0.35]
+    prompt: &ocean_rim >-
+      an entire ocean hanging upside down in the sky over farmland, its rim a band of dark sea water
+      with rows of white breaking waves, waterfalls of seawater pouring from its edge onto the fields,
+      bright light on the horizon beneath it, storm light, 35mm film photograph
+
+  - name: ocean_overhead_rim_d07_s33
+    init: outputs/render/collages_v3/ocean_overhead_rim/d0.7_s33.png
+    upscale_by: 2.0
+    tiled_vae: true
+    denoise: [0.35]
+    prompt: *ocean_rim
+
+  - name: ocean_boat_d055_s11
+    init: outputs/render/collages_v3/ocean_boat_pass2/d0.55_s11.png
+    upscale_by: 2.0
+    tiled_vae: true
+    denoise: [0.3]
+    prompt: >-
+      an entire ocean hanging in the sky over farmland, its rim a band of dark sea water with white breaking
+      waves, seawater pouring from the edge, a small fishing boat drifting in the air below it,
+      storm light, 35mm film photograph

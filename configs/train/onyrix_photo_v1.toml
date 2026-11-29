@@ -1,0 +1,48 @@
+# onyrix-photo LoRA v1 — style/look LoRA on real photographs, base Realistic Vision 5.1.
+# Paths are relative to sd-scripts/ (scripts/train_lora.sh runs kohya from there).
+# Run:  scripts/train_lora.sh configs/train/onyrix_photo_v1.toml configs/train/onyrix_photo_v1_dataset.toml
+#
+# Sized for an RTX 3050 Laptop (4 GB): U-Net-only LoRA, fp16, 8-bit AdamW, gradient
+# checkpointing, latents cached to disk, batch 1 at 512 px.
+
+pretrained_model_name_or_path = "../models/checkpoints/realisticVision_v51_fp16_noema.safetensors"
+vae = "../models/vae/vae-ft-mse-840000-ema-pruned.safetensors"
+output_dir = "../models/loras/onyrix_photo_v1"
+output_name = "onyrix_photo_v1"
+logging_dir = "../logs/tensorboard"
+log_prefix = "onyrix_photo_v1"
+seed = 42
+
+# network
+network_module = "networks.lora"
+network_dim = 32                 # rank: enough capacity for a look, small file (~37 MB)
+network_alpha = 16
+network_train_unet_only = true   # text encoder frozen: keeps prompt understanding intact, saves VRAM
+
+# optimisation
+optimizer_type = "AdamW8bit"
+learning_rate = 1e-4
+lr_scheduler = "cosine"
+lr_warmup_steps = 150
+max_train_epochs = 8             # 1102 images x 8 = ~8.8k steps; every epoch saved, best picked by eval
+min_snr_gamma = 5                # stabilises training, less over-sharpened / over-contrasted output
+noise_offset = 0.03              # mild: helps night and fog extremes without pushing HDR-like contrast
+caption_dropout_rate = 0.05      # some unconditional steps so the look is learned beyond the captions
+
+# memory / speed
+mixed_precision = "fp16"
+save_precision = "fp16"
+gradient_checkpointing = true
+sdpa = true
+cache_latents = true
+cache_latents_to_disk = true
+max_data_loader_n_workers = 2
+persistent_data_loader_workers = true
+clip_skip = 1
+
+# checkpoints and samples
+save_every_n_epochs = 1
+save_model_as = "safetensors"
+sample_every_n_epochs = 2
+sample_prompts = "../configs/train/onyrix_photo_v1_samples.txt"
+sample_sampler = "dpmsolver++"

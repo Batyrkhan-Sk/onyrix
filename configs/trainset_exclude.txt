@@ -1,0 +1,14 @@
+# Manually reviewed exclusions (uid  reason). Applied after balancing so other picks don't change.
+# Rule (user feedback): no posed people / portraits / kids / mundane crowds; small scale figures are fine.
+2d4467b2798fadf1  portrait: man looking up at the sky
+58b131177bc6e6a5  people as subject: two men inside an airplane
+6a606aeaa818b7b3  posed portrait: two men
+95ab158c62b0f561  digital composite (elephant in a wine glass), not a photograph
+b0e06db85dec1dac  person as main subject at pier
+c277b6f155580c66  hiker portrait
+eb1c7eae436945ce  hiker as main subject
+46618f5e80cca662  person as main subject
+67c2fb840a81acf7  posed: soldier with camel
+eeb067a0387c6b2a  child
+ae5768e5eec0b532  mundane crowd in lawn chairs
+e51769f597a294a7  mundane tourist crowd

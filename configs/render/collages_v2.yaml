@@ -1,0 +1,59 @@
+# Collage renders v2: the two scenes v1 could not hold (floating ocean, cloud walls),
+# now with depth + canny ControlNets and collages that make the impossible structure unambiguous.
+# Run:  python -m onyrix.inference.render --config configs/render/collages_v2.yaml
+
+output_root: outputs/render/collages_v2
+
+comfy:
+  dir: ComfyUI
+  host: 127.0.0.1
+  port: 8188
+  extra_args: []
+
+defaults:
+  ckpt: realisticVision_v51_fp16_noema.safetensors
+  vae: vae-ft-mse-840000-ema-pruned.safetensors
+  prefix: "onyrix photo, "
+  loras: [{name: onyrix_photo_v1/onyrix_photo_v1-000004.safetensors, strength_model: 0.8, strength_clip: 0.8}]
+  steps: 30
+  cfg: 6.5
+  sampler: dpmpp_2m
+  scheduler: karras
+  denoise: [0.6, 0.7, 0.8]
+  seeds: [11, 22, 33]
+  controls:
+    - {type: depth, model: control_v11f1p_sd15_depth_fp16.safetensors, strength: 0.7, end: 0.8}
+    - {type: canny, model: control_v11p_sd15_canny_fp16.safetensors, strength: 0.45, end: 0.6, low: 0.2, high: 0.5}
+  negative: >-
+    illustration, painting, drawing, 3d render, cgi, cartoon, anime, digital art, collage,
+    oversaturated, hdr, plastic, waxy, glossy, bloom, glow, lowres, blurry, jpeg artifacts,
+    watermark, text, logo, frame, border, vignette, deformed, child, crowd
+
+jobs:
+  - name: floating_ocean_meadow
+    prompt: >-
+      an enormous slab of ocean water floating high in the sky above green hills, waves on its surface,
+      mist and rain falling from its underside, blue sky visible beneath it, landscape photograph
+    collage:
+      canvas: [768, 512]
+      layers:
+        - {src: 1727d78296c5b0ec}                                   # green hills under a big sky
+        - {src: fd3f1418abf432d1, crop: [0.0, 0.62, 1.0, 1.0], box: [170, 95, 430, 95],
+           mask: fade_bottom, feather: 6, opacity: 0.85}            # dark underside dissolving into mist
+        - {src: 202c27a1b338719c, crop: [0.0, 0.62, 1.0, 1.0], box: [130, 40, 510, 105],
+           mask: ellipse, feather: 8}                               # silver sea surface
+
+  - name: cloud_walls_meadow
+    prompt: >-
+      two enormous vertical walls of white cloud standing on a green meadow, their base touching the grass,
+      rising straight up into a blue sky, afternoon sun, medium format film photograph
+    collage:
+      canvas: [512, 768]
+      layers:
+        - {src: 1727d78296c5b0ec}                                   # green hills, blue sky
+        - {src: 201c00d6981a0a0e, crop: [0.10, 0.05, 0.60, 0.78], box: [-30, 0, 250, 560],
+           key: top, key_tol: 85, feather: 8}                       # left wall (keyed cumulonimbus)
+        - {src: 201c00d6981a0a0e, crop: [0.10, 0.05, 0.60, 0.78], box: [292, 20, 250, 540],
+           flip: h, key: top, key_tol: 85, feather: 8}              # right wall
+        - {src: 1727d78296c5b0ec, crop: [0.0, 0.70, 1.0, 1.0], box: [0, 530, 512, 238],
+           mask: fade_top, feather: 4}                              # grass re-pasted over the walls' base

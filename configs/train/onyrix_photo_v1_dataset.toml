@@ -1,0 +1,20 @@
+# kohya sd-scripts dataset config for the onyrix-photo LoRA (v1).
+# Only the train/ split is used; val/ (121 images) is held out for our own evaluation.
+
+[general]
+caption_extension = ".txt"
+shuffle_caption = false          # captions are natural sentences + attribute tail, order matters
+keep_tokens = 0
+enable_bucket = true             # mixed aspect ratios, no forced square crops
+min_bucket_reso = 320
+max_bucket_reso = 768
+bucket_reso_steps = 64
+bucket_no_upscale = true
+
+[[datasets]]
+resolution = 512                 # SD1.5 native; 4 GB VRAM
+batch_size = 1
+
+  [[datasets.subsets]]
+  image_dir = "../data/train/onyrix_photo/train"
+  num_repeats = 1

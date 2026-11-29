@@ -1,0 +1,130 @@
+# Phase 2 baseline: base models WITHOUT any Onyrix LoRA, fixed prompts x fixed seeds.
+# Every later checkpoint is compared against this run with the same prompts/seeds.
+# Run:  python -m onyrix.eval.baseline --config configs/baseline.yaml
+
+run_name: baseline_v1
+output_root: outputs/baseline
+
+comfy:
+  dir: ComfyUI
+  host: 127.0.0.1
+  port: 8188
+  extra_args: []                 # e.g. ["--lowvram"] if 4 GB runs out
+
+models:
+  - name: sd15
+    ckpt: sd15_v1-5-pruned-emaonly_fp16.safetensors
+  - name: rv51
+    ckpt: realisticVision_v51_fp16_noema.safetensors
+
+vae: vae-ft-mse-840000-ema-pruned.safetensors
+
+sampling:
+  steps: 30
+  cfg: 6.5
+  sampler: dpmpp_2m
+  scheduler: karras
+
+seeds: [101, 202, 303, 404]
+
+negative: >-
+  illustration, painting, drawing, 3d render, cgi, cartoon, anime, digital art,
+  oversaturated, hdr, plastic, waxy, glossy, bloom, glow, lowres, blurry, jpeg artifacts,
+  watermark, text, logo, frame, border, deformed
+
+# Prompts describe the actual visual content + photographic characteristics (no "surreal art").
+# SD1.5 sees ~75 tokens; most important content first.
+prompts:
+  - id: p01_giant_creature_sea
+    element: a photo of a giant monster creature standing in the sea next to a skyscraper
+    absent: a photo of skyscrapers and a city by the sea
+    ref: ref_001_giant_creature_city_sea.png
+    size: [512, 768]
+    text: >-
+      a colossal spider-like creature standing in the open sea beside a lone art deco skyscraper,
+      view from high above the city, thick atmospheric haze, small boat leaving a white wake,
+      telephoto compression, muted blue tones, 35mm film photograph, film grain
+
+  - id: p02_cloud_walls_meadow
+    element: a photo of tall vertical walls of clouds standing on the ground of a meadow
+    absent: a photo of a meadow with clouds in the sky
+    ref: ref_002_cloud_wall_meadow.png
+    size: [512, 768]
+    text: >-
+      two vertical walls of swirling white clouds standing on a green meadow, a tiny person
+      walking among orange wildflowers, afternoon sunlight, long cloud shadows on the grass,
+      medium format film photograph, natural colors
+
+  - id: p03_gothic_facade_marsh
+    element: a photo of a lone church facade standing in water with nothing behind it
+    absent: a photo of a complete church building on land
+    ref: ref_003_gothic_facade_marsh.png
+    size: [512, 768]
+    text: >-
+      a lone pale pink gothic church facade standing in a shallow misty lagoon, silver marsh grass,
+      a white egret wading, full moon above the sea horizon, blue hour, weathered stone,
+      analog photograph, soft haze
+
+  - id: p04_bridge_collapsed_fog
+    element: a photo of a collapsed broken bridge falling into the sea
+    absent: a photo of an intact bridge over the sea
+    ref: ref_004_bridge_collapsed_fog_film.png
+    size: [512, 768]
+    text: >-
+      a collapsed suspension bridge tower leaning into the sea, broken red deck sinking into waves,
+      dense blue fog, a lone figure standing on the wet beach, dusk, grainy 35mm film photograph
+
+  - id: p05_tower_tilted_sea
+    element: a photo of a tilted leaning tower half sunk in the sea
+    absent: a photo of a straight upright tower by the sea
+    ref: ref_005_tower_tilted_sea_dusk.png
+    size: [512, 768]
+    text: >-
+      an iron lattice tower tilted and half sunk in a stormy sea at dusk, red beacon light on top,
+      pink glow on the horizon, a lone figure walking on the shore, sea spray, 35mm film photograph
+
+  - id: p06_eye_yinyang_macro
+    element: a close-up photo of an eye whose iris is a yin yang symbol
+    absent: a close-up photo of an ordinary human eye
+    ref: ref_007_eye_macro_yinyang_bw.png
+    size: [768, 512]
+    text: >-
+      extreme close-up black and white photograph of a human eye, the iris shaped like a yin yang
+      symbol, eyelashes, skin texture, heavy film grain, harsh direct flash
+
+  - id: p07_eye_words_macro
+    element: a close-up photo of an eye with handwritten words written on it
+    absent: a close-up photo of an ordinary human eye
+    ref: ref_006_eye_macro_text_bw.png
+    size: [768, 512]
+    text: >-
+      macro black and white photograph of a human eye, small handwritten words drawn on the white
+      of the eye, a tiny star, smudged eyeliner, grainy high contrast film
+
+  # Beyond the references: generalisation of the visual identity
+  - id: p08_floating_ocean_meadow
+    element: a photo of a huge mass of ocean water floating in the air above a meadow
+    absent: a photo of a meadow with the sea in the distance
+    ref: null
+    size: [768, 512]
+    text: >-
+      an enormous body of ocean water floating above a green meadow, mist falling from its underside,
+      cows grazing below, overcast daylight, realistic water texture, landscape photograph
+
+  - id: p09_cathedral_upside_forest
+    element: a photo of an upside-down forest hanging from the clouds
+    absent: a photo of a forest growing on the ground
+    ref: null
+    size: [512, 768]
+    text: >-
+      an abandoned gothic cathedral emerging from a calm grey sea, an upside-down pine forest hanging
+      from the clouds above it, fog, eroded stone, large format photograph
+
+  - id: p10_staircase_into_cloud
+    element: a photo of a staircase rising into the sky and disappearing into a cloud
+    absent: a photo of a staircase on the ground
+    ref: null
+    size: [512, 768]
+    text: >-
+      a concrete spiral staircase rising from a desert into a single low cloud, a tiny person at the
+      bottom, harsh midday sun, long shadow, documentary photograph, kodak portra

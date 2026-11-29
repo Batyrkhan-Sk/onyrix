@@ -1,0 +1,30 @@
+# Training-set build for the onyrix-photo LoRA (real photographs -> realism / analog look).
+# Input: CLIP-selected images (data/registry/relevance.jsonl, selected=true).
+# Run:  python -m onyrix.dataset.build_trainset --config configs/trainset.yaml
+
+name: onyrix_photo
+output_root: data/train
+seed: 1234
+val_fraction: 0.10          # stratified per category, held out from training
+
+# Caps keep any single subject / photographer from dominating what the LoRA learns
+# (e.g. 52 Moeraki boulders or 77 ISS shots would otherwise become "the style").
+max_per_query: 14
+max_per_creator: 12
+
+# Per-category caps (upper bounds; small categories just contribute everything they have).
+# cosmic is kept small: mostly ISS/Apollo documentation, useful for scale but not the core look.
+category_caps:
+  strange_places: 170
+  otherworldly_nature: 160
+  optical_phenomena: 150
+  skies_and_atmosphere: 150
+  architecture_and_ruins: 140
+  coast_blue_hour_landmarks: 100
+  meadows_and_hills: 90
+  water_and_coast: 85
+  experimental_photography: 75
+  cosmic: 70
+  vast_scale: 50
+  analog_film: 50
+  liminal_spaces: 45

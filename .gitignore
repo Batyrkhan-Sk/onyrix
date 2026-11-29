@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.egg-info/
+data/raw/
+data/cache/
+models/
+outputs/
+ComfyUI/
+logs/
+data/selected/
+data/reports/
+*.safetensors
+*.ckpt
+sd-scripts/
+.venv-train/
+data/train/
+
+# third-party reference screenshots: direction only, keep local
+references/

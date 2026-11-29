@@ -1,0 +1,151 @@
+# Collage renders v3: floating ocean, integrated. v2's slab held its shape but looked pasted in:
+# grey rock-like slab under a blue sky, white halo from the feathered ellipse, no shadow, nothing touching
+# the ground. v3 builds on base photos whose light already fits a huge dark mass overhead
+# (shelf cloud / low overcast) and turns that mass into water with blend modes, instead of pasting a slab.
+# Run:  python -m onyrix.inference.render --config configs/render/collages_v3.yaml
+
+output_root: outputs/render/collages_v3
+
+comfy:
+  dir: ComfyUI
+  host: 127.0.0.1
+  port: 8188
+  extra_args: []
+
+defaults:
+  ckpt: realisticVision_v51_fp16_noema.safetensors
+  vae: vae-ft-mse-840000-ema-pruned.safetensors
+  prefix: "onyrix photo, "
+  loras: [{name: onyrix_photo_v1/onyrix_photo_v1-000004.safetensors, strength_model: 0.8, strength_clip: 0.8}]
+  steps: 30
+  cfg: 6.5
+  sampler: dpmpp_2m
+  scheduler: karras
+  denoise: [0.5, 0.6, 0.7]
+  seeds: [11, 22, 33]
+  controls:
+    - {type: depth, model: control_v11f1p_sd15_depth_fp16.safetensors, strength: 0.6, end: 0.8}
+    - {type: canny, model: control_v11p_sd15_canny_fp16.safetensors, strength: 0.35, end: 0.5, low: 0.2, high: 0.5}
+  negative: >-
+    illustration, painting, drawing, 3d render, cgi, cartoon, anime, digital art, collage,
+    oversaturated, hdr, plastic, waxy, glossy, bloom, glow, lowres, blurry, jpeg artifacts,
+    watermark, text, logo, frame, border, vignette, deformed, child, crowd, ufo, spaceship, rock
+
+jobs:
+  # A — we stand under the ocean: the shelf cloud becomes its rippling teal underside
+  - name: ocean_overhead
+    prompt: >-
+      the underside of an enormous ocean floating low over farmland, dark teal water filling the sky,
+      waves rippling across its underside, sheets of water and rain pouring down from its edge,
+      bright light on the horizon beneath it, fields and trees, storm light, 35mm film photograph
+    collage:
+      canvas: [768, 512]
+      layers:
+        - {src: cc6a82a61ca50c67}                                   # shelf cloud over fields, bright horizon band
+        - {src: 0b3ff5d31fcc1816, box: [0, 0, 768, 320], blend: overlay, opacity: 0.8,
+           feather: 0, where_dark: [0.25, 0.48]}                    # mammatus = water seen from below, only on the cloud
+        - {src: "#1d6a72", box: [0, 0, 768, 320], blend: color, opacity: 0.5,
+           feather: 0, where_dark: [0.25, 0.48]}                    # push the hue to sea teal
+        - {src: "@streaks", box: [40, 225, 700, 130], blend: screen, mask: fade_bottom,
+           opacity: 0.6, feather: 12, where_bright: [0.4, 0.6]}     # curtains of water seen against the bright band
+
+  # B — a lens of ocean drops out of a low overcast deck over green hills, raining onto them
+  - name: ocean_from_clouds
+    prompt: >-
+      an enormous lens of dark teal ocean water floating just below the clouds above green hills,
+      its underside rippling with waves, water and rain pouring from it onto the hillside,
+      soft overcast light, landscape photograph, medium format film
+    collage:
+      canvas: [768, 512]
+      layers:
+        - {src: 1d3eef95fa4d885b}                                   # green hills under a low cloud deck
+        - {src: "#4a5560", box: [60, 230, 660, 230], mask: ellipse, blend: multiply,
+           opacity: 0.45, feather: 50}                              # soft shadow on the hills
+        - {src: 0b3ff5d31fcc1816, crop: [0.0, 0.30, 1.0, 0.80], box: [70, 105, 640, 85],
+           mask: dome_down, feather: 4, rough: 6}                   # teal water sheet: flat surface, shallow underside
+        - {src: "@streaks", box: [110, 175, 560, 140], blend: screen, mask: fade_bottom,
+           opacity: 0.4, feather: 12}                               # curtains of rain falling onto the hills
+        - {src: 1d3eef95fa4d885b, crop: [0.0, 0.0, 1.0, 0.44], box: [0, 0, 768, 220],
+           mask: fade_bottom, feather: 0}                           # cloud deck re-pasted over the slab's top
+
+  # A4 — v3's ocean_overhead read as a storm cloud; its lower lip becomes a sea edge with breaking waves
+  - name: ocean_overhead_rim
+    prompt: >-
+      an entire ocean hanging upside down in the sky over farmland, its rim a band of dark sea water
+      with rows of white breaking waves, waterfalls of seawater pouring from its edge onto the fields,
+      bright light on the horizon beneath it, storm light, 35mm film photograph
+    negative: >-
+      illustration, painting, drawing, 3d render, cgi, cartoon, anime, digital art, collage,
+      oversaturated, hdr, plastic, waxy, glossy, bloom, glow, lowres, blurry, jpeg artifacts,
+      watermark, text, logo, frame, border, vignette, deformed, child, crowd, ufo, spaceship,
+      storm cloud, rain cloud, lake, river, flood
+    collage:
+      canvas: [768, 512]
+      layers:
+        - {src: cc6a82a61ca50c67}                                   # shelf cloud over fields, bright horizon band
+        - {src: 0b3ff5d31fcc1816, box: [0, 0, 768, 320], blend: overlay, opacity: 0.8,
+           feather: 0, where_dark: [0.25, 0.48]}                    # mammatus = water seen from below, only on the cloud
+        - {src: "#1d6a72", box: [0, 0, 768, 320], blend: color, opacity: 0.5,
+           feather: 0, where_dark: [0.25, 0.48]}                    # push the hue to sea teal
+        - {src: 883779e11cb94429, crop: [0.0, 0.29, 1.0, 0.58], box: [0, 165, 768, 135],
+           mask: fade_top, feather: 0, where_dark: [0.3, 0.5]}     # sea with breakers along the dark lip
+        - {src: "@streaks", box: [40, 225, 700, 130], blend: screen, mask: fade_bottom,
+           opacity: 0.6, feather: 12, where_bright: [0.4, 0.6]}     # curtains of water seen against the bright band
+
+  # A5 — A4 + an upside-down fishing boat hanging from the sea's surface (only an ocean has boats),
+  # and only the sky is redrawn: the real fields stay pixel-exact (no stray sea / pools on the ground)
+  - name: ocean_overhead_boat
+    prompt: >-
+      an entire ocean hanging upside down in the sky over farmland, its rim a band of dark sea water
+      with rows of white breaking waves, a small fishing boat hanging upside down from its surface, waterfalls of seawater pouring from its edge onto the fields,
+      bright light on the horizon beneath it, storm light, 35mm film photograph
+    negative: >-
+      illustration, painting, drawing, 3d render, cgi, cartoon, anime, digital art, collage,
+      oversaturated, hdr, plastic, waxy, glossy, bloom, glow, lowres, blurry, jpeg artifacts,
+      watermark, text, logo, frame, border, vignette, deformed, child, crowd, ufo, spaceship,
+      storm cloud, rain cloud, lake, river, flood
+    denoise: [0.6, 0.7]
+    seeds: [11, 22, 33, 44]
+    redraw: {box: [0, 0, 768, 338], feather: 10}                    # sky only; fields below the horizon are kept
+    collage:
+      canvas: [768, 512]
+      layers:
+        - {src: cc6a82a61ca50c67}                                   # shelf cloud over fields, bright horizon band
+        - {src: 0b3ff5d31fcc1816, box: [0, 0, 768, 320], blend: overlay, opacity: 0.8,
+           feather: 0, where_dark: [0.25, 0.48]}                    # mammatus = water seen from below, only on the cloud
+        - {src: "#1d6a72", box: [0, 0, 768, 320], blend: color, opacity: 0.5,
+           feather: 0, where_dark: [0.25, 0.48]}                    # push the hue to sea teal
+        - {src: 883779e11cb94429, crop: [0.0, 0.29, 1.0, 0.58], box: [0, 165, 768, 135],
+           mask: fade_top, feather: 0, where_dark: [0.3, 0.5]}     # sea with breakers along the dark lip
+        - {src: "@streaks", box: [40, 225, 700, 130], blend: screen, mask: fade_bottom,
+           opacity: 0.6, feather: 12, where_bright: [0.4, 0.6]}     # curtains of water seen against the bright band
+        - {src: assets/shapes/fishing_boat.png, box: [466, 228, 124, 43], flip: v, feather: 0,
+           opacity: 0.92}                                            # fishing boat, upside down, waterline on the sea
+
+  # A6 — second pass on the favourite A4 render (rim d0.6_s33): real fields pasted back from the base photo
+  # (same geometry), the boat pasted on the rim; only the boat area and the horizon seam are redrawn,
+  # at lower denoise so the small boat survives.
+  - name: ocean_boat_pass2
+    prompt: >-
+      an entire ocean hanging upside down in the sky over farmland, its rim a band of dark sea water with
+      white breaking waves, a small fishing boat hanging upside down from the water's surface, its white
+      wheelhouse pointing down, seawater pouring from the edge, storm light, 35mm film photograph
+    negative: >-
+      illustration, painting, drawing, 3d render, cgi, cartoon, anime, digital art, collage,
+      oversaturated, hdr, plastic, waxy, glossy, bloom, glow, lowres, blurry, jpeg artifacts,
+      watermark, text, logo, frame, border, vignette, deformed, child, crowd, tree, branches,
+      lake, river, flood
+    denoise: [0.35, 0.45, 0.55]
+    seeds: [11, 22, 33]
+    controls:
+      - {type: depth, model: control_v11f1p_sd15_depth_fp16.safetensors, strength: 0.5, end: 0.7}
+      - {type: canny, model: control_v11p_sd15_canny_fp16.safetensors, strength: 0.65, end: 0.7, low: 0.2, high: 0.5}
+    redraw: {boxes: [[440, 195, 200, 100], [0, 328, 768, 30]], feather: 10}
+    collage:
+      canvas: [768, 512]
+      layers:
+        - {src: outputs/render/collages_v3/ocean_overhead_rim/d0.6_s33.png}
+        - {src: outputs/render/collages_v3/ocean_overhead_rim/collage.png, crop: [0.0, 0.66, 1.0, 1.0],
+           box: [0, 338, 768, 174], feather: 0}                      # the real fields from the base photo (seam redrawn)
+        - {src: assets/shapes/fishing_boat.png, box: [476, 226, 130, 46], flip: v, feather: 0,
+           opacity: 0.92}                                            # fishing boat, upside down, waterline on the sea

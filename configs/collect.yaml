@@ -1,0 +1,322 @@
+# Onyrix dataset collection config.
+# Collects REAL photographs (the "photographic realism" layer of the dataset) from
+# license-clean APIs. Impossible/surreal content is added later via the concept engine,
+# ControlNet / img2img and composites — see README.
+#
+# Run:  python -m onyrix.dataset.collect --config configs/collect.yaml
+
+output_dir: data
+user_agent: "OnyrixDatasetBuilder/0.1 (non-commercial image dataset research)"
+min_request_interval: 0.25        # seconds between requests to the same host
+host_intervals:                   # per-host overrides
+  upload.wikimedia.org: 2.0       # returns HTTP 429 on parallel image downloads (observed 2026-11)
+
+# Licenses kept. Default = safe for commercial use (attribution kept in the registry).
+# Add by-nc / by-nc-sa only if the project stays non-commercial.
+licenses_allowed: [cc0, pdm, by, by-sa, nasa-pd]
+
+min_short_side: 512               # SD1.5 trains at 512; raise to 1024 for an SDXL dataset
+max_long_side: 2048               # downscale larger files to save disk
+jpeg_quality: 95
+phash_threshold: 6                # Hamming distance on 64-bit pHash; <=6 = near-duplicate
+download_workers: 4
+
+# Flickr photo IDs grow over time. IDs above ~52.6e9 are roughly 2023+, when AI-generated
+# images became common on Flickr. Approximate cutoff — set to null to disable.
+flickr_max_photo_id: 52600000000
+
+# Rejected if found (whole word) in title / tags / description / Commons categories.
+blocklist_terms:
+  # AI-generated
+  - ai generated
+  - ai-generated
+  - aigenerated
+  - ai art
+  - aiart
+  - generative ai
+  - midjourney
+  - stable diffusion
+  - stablediffusion
+  - dall-e
+  - dalle
+  - sdxl
+  - adobe firefly
+  - neural network
+  # virtual worlds / CG (Flickr has many Second Life "photos")
+  - second life
+  - secondlife
+  - imvu
+  - the sims
+  - sims 4
+  - virtual world
+  - metaverse
+  - unreal engine
+  - blender3d
+  - daz3d
+  - fractal
+  - fractals
+  # not a photograph
+  - illustration
+  - painting
+  - paintings
+  - drawing
+  - drawings
+  - watercolor
+  - engraving
+  - lithograph
+  - render
+  - rendering
+  - 3d render
+  - cgi
+  - digital art
+  - artist's concept
+  - artist's impression
+  - artist concept
+  - illustrations
+  - map
+  - maps
+  - diagram
+  - chart
+  - logo
+  - screenshot
+  - poster
+  - postcard
+
+sources:
+  openverse:
+    enabled: true
+    per_query_limit: 60           # anonymous max depth is 240
+  wikimedia:
+    enabled: true
+    per_query_limit: 30
+    thumb_width: 1920
+  nasa:
+    enabled: true
+    per_query_limit: 40
+
+# Categories = the real-world "setting" layers seen in the references and the brief.
+# Each maps to a target dataset category (comment) for later balancing.
+categories:
+  vast_scale:                     # -> scale relationships: tiny anchors vs huge environments
+    sources: [openverse, wikimedia]
+    queries:
+      - lone person vast landscape
+      - tiny figure huge mountain
+      - small boat open sea aerial
+      - person standing in huge field
+      - city skyline haze from above
+      - skyscraper above clouds
+      - observation deck view haze ocean
+      - ship on calm sea from above
+      - hiker dwarfed by cliffs
+      - lone tree vast plain
+
+  skies_and_atmosphere:           # -> distorted physical phenomena
+    # NASA removed 2026-11-29: for sky queries it returns satellite maps, rockets, hardware.
+    sources: [openverse, wikimedia]
+    queries:
+      - mammatus clouds
+      - lenticular clouds
+      - shelf cloud
+      - roll cloud
+      - supercell storm structure
+      - cloud inversion valley
+      - fog bank over sea
+      - noctilucent clouds
+      - crepuscular rays
+      - cumulonimbus tower
+      - sea of clouds mountain
+      - wall cloud
+
+  meadows_and_hills:              # -> base for surreal landscapes
+    sources: [openverse, wikimedia]
+    queries:
+      - wildflower meadow hills
+      - rolling green hills sunlight
+      - poppy field
+      - lavender field dusk
+      - tall grass meadow
+      - heather moorland
+      - alpine meadow flowers
+      - green valley cloud shadows
+
+  water_and_coast:                # -> dreamlike environments
+    sources: [openverse, wikimedia]
+    queries:
+      - salt marsh dusk
+      - coastal wetland twilight
+      - egret in marsh
+      - flooded meadow
+      - misty lake dawn
+      - tidal flat reflection
+      - moonrise over sea
+      - calm sea blue hour
+      - shallow lagoon pastel
+      - reed bed fog
+
+  architecture_and_ruins:         # -> impossible architecture
+    sources: [openverse, wikimedia]
+    queries:
+      - gothic church ruin
+      - abbey ruin
+      - ruined chapel coast
+      - flooded church
+      - gothic cathedral facade
+      - tracery window ruin
+      - abandoned cathedral interior
+      - brutalist concrete building
+      - abandoned building overgrown
+      - lighthouse in fog
+      - folly tower landscape
+
+  otherworldly_nature:            # -> surreal ecology / natural anomalies
+    sources: [openverse, wikimedia]
+    queries:
+      - salt flat reflection
+      - ice cave
+      - Dallol hydrothermal
+      - grand prismatic spring
+      - bioluminescent waves
+      - aurora borealis landscape
+      - infrared photography landscape
+      - fata morgana mirage
+      - volcanic landscape steam
+      - white desert rock formations
+      - Deadvlei
+      - Giant's Causeway
+      - glacier blue ice
+      - frozen methane bubbles
+      - mangrove fog
+      - pink lake
+
+  experimental_photography:       # -> experimental abstract compositions; "psychedelic" but REAL photos
+    sources: [openverse]          # Flickr is where these techniques live
+    queries:
+      - infrared aerochrome
+      - false color infrared film
+      - double exposure film
+      - multiple exposure landscape
+      - prism photography
+      - intentional camera movement
+      - light leak film
+      - redscale film
+      - cross processed film
+      - solarized photograph
+      - freelensing
+      - lensbaby
+      - crystal ball photography
+      - refraction photography
+      - long exposure light trails landscape
+      - slit scan photography
+      - pinhole photography landscape
+      - tilt shift landscape
+      - surreal photography
+      - photo manipulation surreal
+
+  optical_phenomena:              # -> distorted physical phenomena (real sky optics)
+    sources: [openverse, wikimedia]
+    queries:
+      - circumhorizontal arc
+      - sun halo 22 degree
+      - sun dogs
+      - light pillars
+      - fogbow
+      - Brocken spectre
+      - glory optical phenomenon
+      - green flash sunset
+      - Kelvin-Helmholtz clouds
+      - asperitas clouds
+      - hole punch cloud
+      - pyrocumulus
+      - haboob dust storm
+      - volcanic lightning
+      - zodiacal light
+      - blood moon eclipse landscape
+      - iridescent clouds
+
+  strange_places:                 # -> surreal landscapes: real places that look impossible
+    sources: [openverse, wikimedia]
+    queries:
+      - Pamukkale travertines
+      - Zhangjiajie pillars fog
+      - Lake Natron
+      - Zhangye rainbow mountains
+      - Lencois Maranhenses lagoons
+      - Spotted Lake
+      - tsingy
+      - Cappadocia fairy chimneys
+      - Salar de Uyuni mirror
+      - Lake Hillier
+      - Fly Geyser
+      - marble caves Patagonia
+      - Waitomo glowworm cave
+      - Socotra dragon blood tree
+      - Moeraki boulders
+      - Trona Pinnacles
+      - Kawah Ijen blue fire
+      - Lake Baikal clear ice
+      - penitentes ice
+      - Hallerbos bluebell forest
+      - dead forest fog
+      - Danakil depression
+
+  liminal_spaces:                 # -> dreamlike / liminal
+    sources: [openverse, wikimedia]
+    queries:
+      - empty corridor
+      - empty indoor swimming pool
+      - abandoned shopping mall
+      - empty road in fog
+      - empty stairwell
+      - empty parking garage night
+
+  coast_blue_hour_landmarks:      # refs 4-5: landmark in sea fog, lone figure on beach, dusk
+    sources: [openverse, wikimedia]
+    queries:
+      - Golden Gate Bridge fog
+      - suspension bridge in fog
+      - Eiffel Tower fog
+      - shipwreck on beach
+      - lone figure on beach dusk
+      - stormy beach twilight
+      - beach fog blue hour
+      - pier in fog
+      - lighthouse beam dusk
+      - ruined pier sea
+
+  analog_film:                    # photographic look: grain, film colour, lens character
+    sources: [openverse]
+    queries:
+      - 35mm film landscape
+      - film photography fog
+      - kodachrome landscape
+      - expired film landscape
+      - medium format film landscape
+      - portra 400 seascape
+      - black and white film landscape
+      - large format landscape photograph
+
+  macro_bw_eye:                   # refs 6-7: B&W grainy macro of a human eye
+    # Disabled: license-clean pools have almost no human-eye macros (Openverse phrase search
+    # "eye macro" -> 6 results, all animals; Commons returns insects). Use own photos instead.
+    enabled: false
+    sources: [openverse]
+    queries:
+      - eye macro black and white
+      - human eye close-up
+      - iris macro photography
+      - black and white close-up portrait film grain
+      - eyelashes macro
+
+  cosmic:                         # -> cosmic environments
+    sources: [nasa, openverse, wikimedia]
+    queries:
+      - earth limb from space station
+      - aurora from space
+      - milky way over landscape
+      - total solar eclipse
+      - earth at night from space
+      - airglow
+      - moon rising atmosphere
+      - comet over landscape
+      - lunar surface apollo

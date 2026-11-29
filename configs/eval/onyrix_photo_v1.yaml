@@ -1,0 +1,23 @@
+# Evaluate onyrix-photo v1 LoRA checkpoints against the base model, same prompts/seeds as baseline_v1.
+# Run:  python -m onyrix.eval.baseline --config configs/eval/onyrix_photo_v1.yaml
+
+inherit: configs/baseline.yaml      # prompts, seeds, sampling, negative, comfy settings
+run_name: onyrix_photo_v1
+output_root: outputs/eval
+
+models:
+  - name: rv51                      # reference: base model, no LoRA (copied from the baseline run)
+    ckpt: realisticVision_v51_fp16_noema.safetensors
+    reuse_from: outputs/baseline/baseline_v1
+  - name: v1_e4
+    ckpt: realisticVision_v51_fp16_noema.safetensors
+    prefix: "onyrix photo, "
+    loras: [{name: onyrix_photo_v1/onyrix_photo_v1-000004.safetensors, strength_model: 1.0, strength_clip: 1.0}]
+  - name: v1_e6
+    ckpt: realisticVision_v51_fp16_noema.safetensors
+    prefix: "onyrix photo, "
+    loras: [{name: onyrix_photo_v1/onyrix_photo_v1-000006.safetensors, strength_model: 1.0, strength_clip: 1.0}]
+  - name: v1_e8
+    ckpt: realisticVision_v51_fp16_noema.safetensors
+    prefix: "onyrix photo, "
+    loras: [{name: onyrix_photo_v1/onyrix_photo_v1.safetensors, strength_model: 1.0, strength_clip: 1.0}]

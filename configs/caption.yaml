@@ -1,0 +1,65 @@
+# Captioning for the onyrix-photo training set.
+# Run:  python -m onyrix.dataset.caption --config configs/caption.yaml
+#       ... --recompose     rebuild .txt captions from captions.jsonl (no models)
+
+dataset_dir: data/train/onyrix_photo
+caption_extension: .txt
+trigger: onyrix photo            # absorbs the constant photographic character of the set
+
+florence_model: florence-community/Florence-2-large    # MIT license, ~0.8B, native in transformers 5
+florence_task: <DETAILED_CAPTION>
+num_beams: 3
+max_new_tokens: 96
+batch_size: 4
+
+clip_model: openai/clip-vit-large-patch14
+clip_cache: data/cache/clip_vitl14.pt
+
+attribute_order: [light, atmosphere, shot, technique]
+
+# Zero-shot option lists. "none" options absorb images where the attribute does not apply.
+# min_prob: keep the label only if CLIP is this sure (softmax within the group).
+attributes:
+  light:
+    min_prob: 0.6
+    options:
+      golden hour: a photo taken at golden hour with warm low sunlight
+      sunset glow: a photo of a sunset or sunrise with a glowing sky
+      blue hour: a photo taken at blue hour twilight with deep blue light
+      night: a photo taken at night in darkness
+      overcast light: a photo under a flat overcast grey sky with soft diffuse light
+      harsh midday sun: a photo in harsh bright midday sunlight with hard shadows
+      none: a photo in ordinary daylight
+  atmosphere:
+    min_prob: 0.65
+    options:
+      dense fog: a photo of a scene disappearing into dense fog
+      mist and haze: a photo with light mist and atmospheric haze
+      storm clouds: a photo with dark dramatic storm clouds
+      snow: a photo of a snowy winter scene
+      rain: a photo taken in the rain
+      none: a photo with clear air and good visibility
+  shot:
+    min_prob: 0.6
+    options:
+      aerial view: an aerial photo looking down from high above
+      wide landscape: a wide-angle landscape photo with a distant horizon
+      close-up: a close-up macro photo of a small detail
+      interior: a photo taken indoors, inside a room or hall, with walls and a ceiling around the camera
+      building exterior: a photo of the outside of a building or ruin seen from the ground
+      telephoto: a telephoto photo with compressed perspective of distant objects
+      looking up: a photo looking straight up at the sky
+      none: a photo taken at eye level
+  technique:
+    min_prob: 0.8
+    options:
+      film damage: a photo on damaged expired film with scratches, cracks, stains and chemical marks
+      infrared photography: an infrared photograph where green foliage turns white or pink
+      long exposure: a long exposure photograph with silky smooth water or streaked light
+      double exposure: a double exposure photograph with two overlapping images
+      camera motion blur: an abstract photograph made with intentional camera movement blur
+      light leaks: a film photograph with orange light leaks and burns
+      prism refraction: a photograph shot through a prism with rainbow refractions
+      fisheye lens: a fisheye lens photograph with strong curved distortion
+      star trails: a photograph of circular star trails in the night sky
+      none: an ordinary sharp photograph

@@ -1,0 +1,129 @@
+# Prompt set v2: same scenes/seeds/sampler as baseline_v1, rewritten so the impossible element
+# leads and is weighted; p04 kept identical as a control (it already worked with the LoRA).
+# Changes vs v1:
+#   - impossible element first, ComfyUI weight (x:1.3) on it
+#   - people only as "tiny distant silhouette"; "child, crowd" added to the negative
+#   - p07 has its own negative without "text" (v1's negative blocked the handwritten words)
+# Run:  python -m onyrix.eval.baseline --config configs/eval/prompts_v2.yaml
+
+inherit: configs/baseline.yaml      # seeds, sampling, comfy settings
+run_name: prompts_v2
+output_root: outputs/eval
+
+models:
+  - name: rv51
+    ckpt: realisticVision_v51_fp16_noema.safetensors
+  - name: v1_e4
+    ckpt: realisticVision_v51_fp16_noema.safetensors
+    prefix: "onyrix photo, "
+    loras: [{name: onyrix_photo_v1/onyrix_photo_v1-000004.safetensors, strength_model: 1.0, strength_clip: 1.0}]
+  - name: v1_e4_s07
+    ckpt: realisticVision_v51_fp16_noema.safetensors
+    prefix: "onyrix photo, "
+    loras: [{name: onyrix_photo_v1/onyrix_photo_v1-000004.safetensors, strength_model: 0.7, strength_clip: 0.7}]
+
+negative: >-
+  illustration, painting, drawing, 3d render, cgi, cartoon, anime, digital art,
+  oversaturated, hdr, plastic, waxy, glossy, bloom, glow, lowres, blurry, jpeg artifacts,
+  watermark, text, logo, frame, border, deformed, child, crowd
+
+prompts:
+  - id: p01_giant_creature_sea
+    ref: ref_001_giant_creature_city_sea.png
+    size: [512, 768]
+    element: a photo of a giant monster creature standing in the sea next to a skyscraper
+    absent: a photo of skyscrapers and a city by the sea
+    text: >-
+      (a colossal spider-like creature towering over the open sea, its long legs standing in the water:1.3),
+      beside a lone art deco skyscraper, view from high above, thick atmospheric haze,
+      small boat leaving a white wake, telephoto, muted blue tones, 35mm film photograph, film grain
+
+  - id: p02_cloud_walls_meadow
+    ref: ref_002_cloud_wall_meadow.png
+    size: [512, 768]
+    element: a photo of tall vertical walls of clouds standing on the ground of a meadow
+    absent: a photo of a meadow with clouds in the sky
+    text: >-
+      (two enormous vertical walls of swirling white cloud rising straight up from the grass:1.35),
+      a green meadow between them, a tiny distant silhouette of a person among orange wildflowers,
+      long cloud shadows, afternoon sun, medium format film photograph
+
+  - id: p03_gothic_facade_marsh
+    ref: ref_003_gothic_facade_marsh.png
+    size: [512, 768]
+    element: a photo of a lone church facade standing in water with nothing behind it
+    absent: a photo of a complete church building on land
+    text: >-
+      (only the front facade of a pale pink gothic church standing alone in a shallow lagoon,
+      nothing behind it:1.3), silver marsh grass, a white egret wading, full moon above the sea horizon,
+      blue hour, analog photograph, soft haze
+
+  - id: p04_bridge_collapsed_fog          # control: unchanged from v1
+    ref: ref_004_bridge_collapsed_fog_film.png
+    size: [512, 768]
+    element: a photo of a collapsed broken bridge falling into the sea
+    absent: a photo of an intact bridge over the sea
+    text: >-
+      a collapsed suspension bridge tower leaning into the sea, broken red deck sinking into waves,
+      dense blue fog, a lone figure standing on the wet beach, dusk, grainy 35mm film photograph
+
+  - id: p05_tower_tilted_sea
+    ref: ref_005_tower_tilted_sea_dusk.png
+    size: [512, 768]
+    element: a photo of a tilted leaning tower half sunk in the sea
+    absent: a photo of a straight upright tower by the sea
+    text: >-
+      (an iron lattice tower tilted at a steep angle, leaning sideways and half sunk into a stormy sea:1.35),
+      red beacon light on top, pink glow on the horizon at dusk, a tiny distant silhouette on the shore,
+      sea spray, 35mm film photograph
+
+  - id: p06_eye_yinyang_macro
+    ref: ref_007_eye_macro_yinyang_bw.png
+    size: [768, 512]
+    element: a close-up photo of an eye whose iris is a yin yang symbol
+    absent: a close-up photo of an ordinary human eye
+    text: >-
+      extreme close-up black and white photograph of a human eye, (the iris is a yin yang symbol:1.3),
+      eyelashes, skin texture, heavy film grain, harsh direct flash
+
+  - id: p07_eye_words_macro
+    ref: ref_006_eye_macro_text_bw.png
+    size: [768, 512]
+    element: a close-up photo of an eye with handwritten words written on it
+    absent: a close-up photo of an ordinary human eye
+    negative: >-
+      illustration, painting, drawing, 3d render, cgi, cartoon, anime, digital art,
+      oversaturated, hdr, plastic, waxy, glossy, bloom, glow, lowres, blurry, jpeg artifacts,
+      watermark, logo, frame, border, deformed
+    text: >-
+      macro black and white photograph of a human eye, (tiny handwritten words written in ink on the white
+      of the eye:1.3), a small drawn star, smudged eyeliner, grainy high contrast film
+
+  - id: p08_floating_ocean_meadow
+    ref: null
+    size: [768, 512]
+    element: a photo of a huge mass of ocean water floating in the air above a meadow
+    absent: a photo of a meadow with the sea in the distance
+    text: >-
+      (an enormous floating body of ocean water hovering in the air above a green meadow:1.3),
+      mist pouring down from its underside, cows grazing below, overcast daylight, landscape photograph
+
+  - id: p09_cathedral_upside_forest
+    ref: null
+    size: [512, 768]
+    element: a photo of an upside-down forest hanging from the clouds
+    absent: a photo of a forest growing on the ground
+    text: >-
+      (an upside-down pine forest hanging from the clouds, trees pointing downward:1.35),
+      below it an abandoned gothic cathedral emerging from a calm grey sea, fog, eroded stone,
+      large format photograph
+
+  - id: p10_staircase_into_cloud
+    ref: null
+    size: [512, 768]
+    element: a photo of a staircase rising into the sky and disappearing into a cloud
+    absent: a photo of a staircase on the ground
+    text: >-
+      (a concrete spiral staircase rising high into the sky and disappearing inside a single low cloud:1.3),
+      desert floor, a tiny distant silhouette of a person at the bottom, harsh midday sun, long shadow,
+      documentary photograph, kodak portra
