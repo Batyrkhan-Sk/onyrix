@@ -1,0 +1,56 @@
+# Cloud ring v1 — the cloud walls as the eye of a hurricane: a colossal circular wall of cloud all around
+# the horizon, clear sky overhead, and a soft, sunlit, perfectly calm green meadow (user idea:
+# "vast, uncanny with contradictory soft, green grass").
+# Geometry: a wall of constant height all around the camera looks, in a wide rectilinear photo, like a
+# band whose top edge curves UP towards the frame edges (stadium rim) while its base stays on the
+# horizon — the `bowl` warp. Only the sky/wall is redrawn; the real meadow is kept.
+# Run:  python -m onyrix.inference.render --config configs/render/cloud_ring_v1.yaml
+
+output_root: outputs/render/cloud_ring_v1
+
+comfy:
+  dir: ComfyUI
+  host: 127.0.0.1
+  port: 8188
+  extra_args: []
+
+defaults:
+  ckpt: realisticVision_v51_fp16_noema.safetensors
+  vae: vae-ft-mse-840000-ema-pruned.safetensors
+  prefix: "onyrix photo, "
+  loras: [{name: onyrix_photo_v1/onyrix_photo_v1-000004.safetensors, strength_model: 0.8, strength_clip: 0.8}]
+  steps: 30
+  cfg: 6.5
+  sampler: dpmpp_2m
+  scheduler: karras
+  denoise: [0.5, 0.6, 0.7]
+  seeds: [11, 22, 33]
+  controls:
+    - {type: depth, model: control_v11f1p_sd15_depth_fp16.safetensors, strength: 0.6, end: 0.8}
+    - {type: canny, model: control_v11p_sd15_canny_fp16.safetensors, strength: 0.35, end: 0.5, low: 0.2, high: 0.5}
+  negative: >-
+    illustration, painting, drawing, 3d render, cgi, cartoon, anime, digital art, collage,
+    oversaturated, hdr, plastic, waxy, glossy, bloom, glow, lowres, blurry, jpeg artifacts,
+    watermark, text, logo, frame, border, vignette, deformed, child, crowd, tornado, funnel, debris,
+    buildings, smoke
+
+jobs:
+  - name: hurricane_eye_meadow
+    prompt: >-
+      standing in the calm eye of a vast hurricane, a colossal circular wall of banded storm clouds rising
+      all around the horizon, clear blue sky overhead, warm sunlight on a soft green meadow, perfectly still,
+      medium format film photograph
+    redraw: {box: [0, 0, 768, 292], feather: 14}
+    collage:
+      canvas: [768, 512]
+      layers:
+        - {src: 1727d78296c5b0ec}                                   # soft sunlit meadow, blue sky
+        - {src: "#3f78c8", box: [0, 0, 768, 170], mask: fade_bottom, opacity: 0.75, feather: 0}  # clear deep sky of the eye
+        - {src: 2a0430b1cb46425d, crop: [0.0, 0.15, 1.0, 0.95], box: [-20, -20, 808, 320], bowl: 0.5,
+           levels: {in: [0.2, 0.85], out: [0.38, 0.98]}, feather: 6, rough: 8}  # the eyewall: sunlit cumulus, stadium rim
+        - {src: 61808da6b060ad54, crop: [0.25, 0.2, 1.0, 0.8], box: [-20, -20, 808, 320], bowl: 0.5,
+           blend: soft_light, opacity: 0.35, feather: 6, rough: 8}  # curving supercell bands = spiral banding
+        - {src: "#c3ccd6", box: [0, 170, 768, 130], mask: fade_top, opacity: 0.45,
+           feather: 0}                                              # haze at the far base (atmospheric perspective)
+        - {src: 1727d78296c5b0ec, crop: [0.0, 0.25, 1.0, 1.0], box: [0, 128, 768, 384], feather: 0,
+           key: dark, key_range: [0.56, 0.7]}                       # hills + meadow back in front of the wall

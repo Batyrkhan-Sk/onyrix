@@ -32,7 +32,25 @@ def fishing_boat(scale: int = 4) -> Image.Image:
     return im.resize((320, 112), Image.LANCZOS)
 
 
+def yin_yang(size: int = 512, light=(222, 220, 214), dark=(14, 14, 16), dots: bool = True) -> Image.Image:
+    """The taijitu (public-domain symbol), drawn from circles. Use rotate in the collage to turn it."""
+    s, r = size * 4, size * 2
+    im = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([0, 0, s - 1, s - 1], fill=dark + (255,))
+    d.pieslice([0, 0, s - 1, s - 1], 90, 270, fill=light + (255,))             # left half light
+    d.ellipse([r // 2, 0, r // 2 + r, r], fill=light + (255,))                 # top lobe light
+    d.ellipse([r // 2, r, r // 2 + r, 2 * r], fill=dark + (255,))              # bottom lobe dark
+    if dots:
+        dot = r // 6
+        d.ellipse([r - dot, r // 2 - dot, r + dot, r // 2 + dot], fill=dark + (255,))
+        d.ellipse([r - dot, r + r // 2 - dot, r + dot, r + r // 2 + dot], fill=light + (255,))
+    return im.resize((size, size), Image.LANCZOS)
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    fishing_boat().save(OUT / "fishing_boat.png")
-    print(OUT / "fishing_boat.png")
+    for name, fn in (("fishing_boat", fishing_boat), ("yin_yang", yin_yang),
+                     ("yin_yang_nodots", lambda: yin_yang(dots=False))):
+        fn().save(OUT / f"{name}.png")
+        print(OUT / f"{name}.png")

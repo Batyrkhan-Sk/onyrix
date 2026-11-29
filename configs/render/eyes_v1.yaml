@@ -1,0 +1,69 @@
+# Eyes v1 — two tracks, step 1: base eyes to build on (plain txt2img, 8 seeds each).
+#   drawn: the ink-drawing look the user liked (prompts_v2 p07 picks + rv51 baseline drawings) — an
+#          explicit exception to the photo-only rule, by the user's choice
+#   real:  a photographic B&W macro eye
+# Step 2 (eyes_v2): the impossible parts are built in by hand — yin-yang iris, handwritten words on the
+# sclera — and only those areas are redrawn at low denoise.
+# Run:  python -m onyrix.inference.render --config configs/render/eyes_v1.yaml
+
+output_root: outputs/render/eyes_v1
+
+comfy:
+  dir: ComfyUI
+  host: 127.0.0.1
+  port: 8188
+  extra_args: []
+
+defaults:
+  ckpt: realisticVision_v51_fp16_noema.safetensors
+  vae: vae-ft-mse-840000-ema-pruned.safetensors
+  prefix: ""
+  loras: []
+  steps: 30
+  cfg: 6.5
+  sampler: dpmpp_2m
+  scheduler: karras
+  denoise: [1.0]
+  seeds: [101, 202, 303, 404, 505, 606, 707, 808]
+  negative: >-
+    3d render, cgi, cartoon, anime, digital art, color, oversaturated, hdr, plastic, waxy, glossy,
+    lowres, blurry, jpeg artifacts, watermark, logo, frame, border, deformed
+
+jobs:
+  # --- drawn track ---
+  - name: drawn_base_rv51            # baseline p07 prompt: rv51 turned it into ink drawings
+    size: [768, 512]
+    prompt: >-
+      macro black and white photograph of a human eye, small handwritten words drawn on the white
+      of the eye, a tiny star, smudged eyeliner, grainy high contrast film
+
+  - name: drawn_base_lora            # prompts_v2 p07 with the onyrix-photo LoRA: user picks s101, s303
+    size: [768, 512]
+    prefix: "onyrix photo, "
+    loras: [{name: onyrix_photo_v1/onyrix_photo_v1-000004.safetensors, strength_model: 1.0, strength_clip: 1.0}]
+    prompt: >-
+      macro black and white photograph of a human eye, (tiny handwritten words written in ink on the white
+      of the eye:1.3), a small drawn star, smudged eyeliner, grainy high contrast film
+
+  # --- real track ---
+  - name: real_base_rv51
+    size: [768, 512]
+    prompt: >-
+      extreme close-up macro photograph of a human eye, black and white, detailed iris fibres, wet glint
+      on the cornea, eyelashes, skin pores, smudged eyeliner, harsh direct flash, grainy 35mm film
+    negative: >-
+      illustration, painting, drawing, sketch, 3d render, cgi, cartoon, anime, digital art, color,
+      oversaturated, hdr, plastic, waxy, glossy, lowres, blurry, jpeg artifacts, watermark, text, logo,
+      frame, border, deformed
+
+  - name: real_base_lora05           # film look from the LoRA at half strength (full strength blurs eyes)
+    size: [768, 512]
+    prefix: "onyrix photo, "
+    loras: [{name: onyrix_photo_v1/onyrix_photo_v1-000004.safetensors, strength_model: 0.5, strength_clip: 0.5}]
+    prompt: >-
+      extreme close-up macro photograph of a human eye, black and white, detailed iris fibres, wet glint
+      on the cornea, eyelashes, skin pores, smudged eyeliner, harsh direct flash, grainy 35mm film
+    negative: >-
+      illustration, painting, drawing, sketch, 3d render, cgi, cartoon, anime, digital art, color,
+      oversaturated, hdr, plastic, waxy, glossy, lowres, blurry, jpeg artifacts, watermark, text, logo,
+      frame, border, deformed

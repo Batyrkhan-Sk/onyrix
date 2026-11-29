@@ -6,7 +6,15 @@ Layers come from real, licence-clean photos of the dataset (by uid) or any local
 
 Layer keys:
   src       dataset uid (16 hex chars), a file path, a solid colour "#rrggbb", or "@streaks"
-            (procedural vertical streaks: falling water / rain curtains; use with blend: screen)
+            (procedural vertical streaks: falling water / rain curtains; use with blend: screen),
+            or "@text": handwritten text in ink — keys text (one line per line; YAML |), font (file in C:/Windows/Fonts
+            or a path, default Inkfree.ttf), size (px, default 28), color (default "#1c1814"),
+            spacing (line spacing factor, default 1.25), ink (0..1 unevenness, default 0.35), blur,
+            or "@arctext": the same along a circle — center [x, y] and radius (canvas px), angle of the
+            first letter (degrees, 0 = right, 90 = below), tracking; e.g. words curving around an iris,
+            or "@canvas": the canvas as it is so far (within box) — to re-tone existing pixels (levels)
+            under a mask instead of painting something on top; keeps the photo's own texture
+            RGBA files bring their own alpha (cut-out assets in assets/shapes/)
   box       [x, y, w, h] on the canvas (pixels); default = whole canvas
   fit       cover (fill box, crop) | contain (fit inside box) — default cover
   crop      [left, top, right, bottom] fractions of the source to use first, default [0, 0, 1, 1]
@@ -18,6 +26,12 @@ Layer keys:
   rough     pixels of low-frequency jitter on the mask edge (default 0) — breaks perfect geometric
             outlines (ellipses, rectangles) that read as "pasted in"
   opacity   0..1 (default 1)
+  mask_src  image file whose luminance (x its alpha) is the layer's alpha; mask_invert, mask_rotate,
+            mask_blur — e.g. a yin-yang shape deciding which iris pixels get lifted or sunk
+  levels    {in: [lo, hi], out: [lo, hi]} (0..1) — linear tone remap that keeps texture
+  clip      [x, y, w, h] canvas rect the layer may not leave (clip_feather, default 4)
+  bowl      0..1 — bottom-anchored warp, top edge sinks in the middle and stays high at the sides:
+            how a wall of constant height all around the camera looks in a wide photo (stadium rim)
   where_dark   [lo, hi] luminance (0..1) of the canvas underneath: full effect below lo, none above hi —
                the layer follows the shape of dark things already in the photo (a cloud, a shadow)
   where_bright [lo, hi] the opposite: none below lo, full above hi
@@ -122,6 +136,94 @@ def _streaks(size: tuple[int, int], seed: int) -> Image.Image:
     return Image.fromarray((out * 255).astype(np.uint8), "L").convert("RGB")
 
 
+def _text(layer: dict, size: tuple[int, int], seed: int) -> tuple[Image.Image, Image.Image]:
+    """Ink text: solid colour + alpha from the glyphs, with uneven ink density and a slight bleed."""
+    from PIL import ImageFont
+    font = layer.get("font", "Inkfree.ttf")
+    fp = Path(font) if Path(font).exists() else Path("C:/Windows/Fonts") / font
+    f = ImageFont.truetype(str(fp), layer.get("size", 28))
+    m = Image.new("L", size, 0)
+    d = ImageDraw.Draw(m)
+    y = 0
+    for line in str(layer["text"]).splitlines():
+        d.text((0, y), line, font=f, fill=255)
+        y += int(layer.get("size", 28) * layer.get("spacing", 1.25))
+    rng = np.random.default_rng(seed)
+    n = rng.standard_normal((max(2, size[1] // 6), max(2, size[0] // 6))).astype(np.float32)
+    n = np.asarray(Image.fromarray(n).resize(size, Image.BICUBIC))
+    dens = np.clip(1 - layer.get("ink", 0.35) * (0.5 + 0.5 * np.tanh(n)), 0, 1)
+    a = np.asarray(m.filter(ImageFilter.GaussianBlur(layer.get("blur", 0.6))), dtype=np.float32) * dens
+    return Image.new("RGB", size, layer.get("color", "#1c1814")), Image.fromarray(a.astype(np.uint8), "L")
+
+
+def _arctext(layer: dict, size: tuple[int, int], seed: int) -> tuple[Image.Image, Image.Image]:
+    """Text set along a circle (e.g. around an iris, following the curve of the eyeball).
+    center [x, y] and radius in canvas pixels; angle = where the first letter sits, degrees,
+    0 = right of centre, 90 = below (image coordinates); letters advance clockwise."""
+    from PIL import ImageFont
+    font = layer.get("font", "Inkfree.ttf")
+    fp = Path(font) if Path(font).exists() else Path("C:/Windows/Fonts") / font
+    f = ImageFont.truetype(str(fp), layer.get("size", 28))
+    cx, cy = layer["center"]
+    r = layer["radius"]
+    th = np.radians(layer.get("angle", 0))
+    m = Image.new("L", size, 0)
+    for chr_ in str(layer["text"]):
+        w = f.getlength(chr_)
+        th_c = th + (w / 2) / r                       # centre of this glyph on the arc
+        g = Image.new("L", (int(w) + 8, int(layer.get("size", 28) * 1.6)), 0)
+        ImageDraw.Draw(g).text((4, 0), chr_, font=f, fill=255)
+        g = g.rotate(-np.degrees(th_c) - 90, expand=True, resample=Image.BICUBIC)
+        px, py = cx + r * np.cos(th_c), cy + r * np.sin(th_c)
+        m.paste(255, (int(px - g.width / 2), int(py - g.height / 2)), g)
+        th += (w + layer.get("tracking", 1)) / r
+    rng = np.random.default_rng(seed)
+    n = rng.standard_normal((max(2, size[1] // 6), max(2, size[0] // 6))).astype(np.float32)
+    n = np.asarray(Image.fromarray(n).resize(size, Image.BICUBIC))
+    dens = np.clip(1 - layer.get("ink", 0.35) * (0.5 + 0.5 * np.tanh(n)), 0, 1)
+    a = np.asarray(m.filter(ImageFilter.GaussianBlur(layer.get("blur", 0.6))), dtype=np.float32) * dens
+    return Image.new("RGB", size, layer.get("color", "#1c1814")), Image.fromarray(a.astype(np.uint8), "L")
+
+
+def _bowl(im: Image.Image, alpha: Image.Image, amount: float) -> tuple[Image.Image, Image.Image]:
+    """Bottom-anchored warp: the top edge sinks in the middle and stays high at the sides, the shape a
+    ring of constant height (a wall all around the camera) takes in a wide rectilinear photo.
+    amount = how far the top edge sinks at the centre, as a fraction of the layer height."""
+    a_rgb = np.asarray(im)
+    a_al = np.asarray(alpha)
+    h, w = a_al.shape
+    xs = (2 * np.arange(w) / max(w - 1, 1) - 1)
+    y0 = amount * h * (1 - xs ** 2)                          # top offset per column
+    yy = np.arange(h)[:, None].astype(np.float32)
+    src = (yy - y0[None, :]) * h / np.maximum(h - y0[None, :], 1)
+    valid = src >= 0
+    si = np.clip(src, 0, h - 1).astype(int)
+    cols = np.broadcast_to(np.arange(w)[None, :], (h, w))
+    out_rgb = a_rgb[si, cols]
+    out_al = np.where(valid, a_al[si, cols], 0).astype(np.uint8)
+    return Image.fromarray(out_rgb), Image.fromarray(out_al, "L")
+
+
+def _levels(im: Image.Image, spec: dict) -> Image.Image:
+    """Remap tones linearly, keeping texture: in [lo, hi] -> out [lo, hi] (0..1)."""
+    (ilo, ihi), (olo, ohi) = spec["in"], spec["out"]
+    a = np.asarray(im, dtype=np.float32) / 255
+    a = olo + (ohi - olo) * np.clip((a - ilo) / max(ihi - ilo, 1e-6), 0, 1)
+    return Image.fromarray((a * 255 + 0.5).astype(np.uint8))
+
+
+def _mask_from(layer: dict, size: tuple[int, int]) -> Image.Image:
+    """Alpha from an image file: its luminance (x its own alpha); mask_invert uses the dark parts."""
+    raw = Image.open(layer["mask_src"]).convert("RGBA")
+    if layer.get("mask_rotate"):
+        raw = raw.rotate(layer["mask_rotate"], resample=Image.BICUBIC)
+    lum = np.asarray(raw.convert("L"), dtype=np.float32) / 255
+    a = np.asarray(raw.getchannel("A"), dtype=np.float32) / 255
+    m = ((1 - lum) if layer.get("mask_invert") else lum) * a
+    out = Image.fromarray((m * 255).astype(np.uint8), "L").resize(size, Image.LANCZOS)
+    return out.filter(ImageFilter.GaussianBlur(layer.get("mask_blur", 0))) if layer.get("mask_blur") else out
+
+
 def _where(under: Image.Image, rng_: list, dark: bool) -> Image.Image:
     lo, hi = rng_
     lum = np.asarray(under.convert("L"), dtype=np.float32) / 255
@@ -175,6 +277,14 @@ def build(spec: dict) -> Image.Image:
         src_alpha = None
         if src.startswith("#"):
             im = Image.new("RGB", (64, 64), src)
+        elif src == "@text":
+            bw, bh = layer["box"][2:]
+            im, src_alpha = _text(layer, (bw, bh), seed=200 + li)
+        elif src == "@arctext":                      # always full canvas: center/radius are canvas pixels
+            im, src_alpha = _arctext(layer, (cw, ch), seed=200 + li)
+        elif src == "@canvas":                       # what is already there, to re-tone it (levels) under a mask
+            bx, by, bw, bh = layer["box"]
+            im = canvas.crop((bx, by, bx + bw, by + bh))
         elif src == "@streaks":
             bw, bh = layer.get("box", spec["canvas"])[2:] if "box" in layer else spec["canvas"]
             im = _streaks((bw, bh), seed=100 + li)
@@ -208,8 +318,14 @@ def build(spec: dict) -> Image.Image:
         # full-canvas layers default to hard edges (a feathered base fades into the grey canvas = vignette)
         alpha = _mask(im.size, layer.get("mask", "rect"), layer.get("feather", 12 if "box" in layer else 0))
         alpha = _rough(alpha, layer.get("rough", 0), seed=li)
+        if layer.get("mask_src"):
+            alpha = ImageChops.multiply(alpha, _mask_from(layer, im.size))
+        if layer.get("levels"):
+            im = _levels(im, layer["levels"])
         if key is not None:
             alpha = ImageChops.multiply(alpha, key)
+        if layer.get("bowl"):
+            im, alpha = _bowl(im, alpha, layer["bowl"])
         if layer.get("opacity", 1.0) < 1.0:
             alpha = alpha.point(lambda v: int(v * layer["opacity"]))
         if layer.get("rotate"):
@@ -223,6 +339,11 @@ def build(spec: dict) -> Image.Image:
         for k, dark in (("where_dark", True), ("where_bright", False)):
             if k in layer:
                 alpha = ImageChops.multiply(alpha, _where(under, layer[k], dark))
+        if layer.get("clip"):                        # [x, y, w, h] canvas rect the layer may not leave
+            cx_, cy_, cw_, ch_ = layer["clip"]
+            cm = Image.new("L", im.size, 0)
+            ImageDraw.Draw(cm).rectangle([cx_ - x, cy_ - y, cx_ - x + cw_, cy_ - y + ch_], fill=255)
+            alpha = ImageChops.multiply(alpha, cm.filter(ImageFilter.GaussianBlur(layer.get("clip_feather", 4))))
         if layer.get("blend", "normal") != "normal":
             im = _blend(under, im, layer["blend"])
         canvas.paste(im, (x, y), alpha)

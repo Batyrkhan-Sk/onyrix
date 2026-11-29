@@ -89,3 +89,58 @@ jobs:
       an entire ocean hanging in the sky over farmland, its rim a band of dark sea water with white breaking
       waves, seawater pouring from the edge, a small fishing boat drifting in the air below it,
       storm light, 35mm film photograph
+
+  - name: hurricane_eye_d07_s11
+    init: outputs/render/cloud_ring_v1/hurricane_eye_meadow/d0.7_s11.png
+    upscale_by: 2.0
+    tiled_vae: true
+    denoise: [0.35]
+    prompt: >-
+      standing in the calm eye of a vast hurricane, a colossal circular wall of banded storm clouds rising
+      all around the horizon, clear blue sky overhead, warm sunlight on a soft green meadow, perfectly still,
+      medium format film photograph
+
+  - name: eye_yinyang_d02_s22
+    init: outputs/render/eyes_v2/real_yinyang/d0.2_s22.png
+    upscale_by: 2.0
+    tiled_vae: true
+    denoise: [0.25]
+    prefix: ""
+    loras: []
+    prompt: >-
+      extreme close-up macro photograph of a human eye with a two-toned iris, one half pale grey and one
+      half almost black, divided by an s-shaped curve, iris fibres, wet glint on the cornea, eyelashes,
+      black and white, grainy 35mm film
+
+  - name: eye_words_d015_s22
+    init: outputs/render/eyes_v2/real_words/d0.15_s22.png
+    upscale_by: 2.0
+    tiled_vae: true
+    denoise: [0.2]
+    prefix: ""
+    loras: []
+    prompt: >-
+      extreme close-up macro photograph of a human eye, tiny handwritten words in ink on the white of
+      the eye curving around the iris, wet glint, eyelashes, black and white, grainy 35mm film
+
+  - name: eye_drawn_a_d02_s11
+    init: outputs/render/eyes_v2/drawn_words_a/d0.2_s11.png
+    upscale_by: 2.0
+    tiled_vae: true
+    denoise: [0.2]
+    prefix: ""
+    loras: []
+    prompt: >-
+      pencil and ink drawing of a human eye on grey paper, a few handwritten words in ink,
+      graphite shading, sketchbook page, black and white
+
+  - name: eye_drawn_b_d02_s11
+    init: outputs/render/eyes_v2/drawn_words_b/d0.2_s11.png
+    upscale_by: 2.0
+    tiled_vae: true
+    denoise: [0.2]
+    prefix: ""
+    loras: []
+    prompt: >-
+      pencil and ink drawing of a human eye on white paper, handwritten letter in ink around it,
+      graphite shading, sketchbook page, black and white

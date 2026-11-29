@@ -146,7 +146,7 @@ def import_picks(path: Path, dest: Path = Path("data/world_picks")) -> None:
             continue
         name = i.replace("/", "__") + Path(it["file"]).suffix
         shutil.copy2(it["file"], dest / name)
-        rows.append({"file": name, **it})
+        rows.append({**it, "source": it["file"], "file": name})
     (dest / "picks.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
     print(f"{len(rows)} picks -> {dest}")
 

@@ -1,0 +1,115 @@
+# Eyes v2 — step 2: the impossible parts built in by hand on chosen bases, then only those areas
+# redrawn at low denoise (strong canny keeps the letter shapes). collage.png = the pure composite
+# (always legible); d<dn>_s<seed>.png = composite re-drawn by the model.
+#   drawn: real, legible, uncanny handwriting replaces the model's fake script (user request)
+#   real:  words written on the white of a real eye; a yin-yang iris
+# Run:  python -m onyrix.inference.render --config configs/render/eyes_v2.yaml
+
+output_root: outputs/render/eyes_v2
+
+comfy:
+  dir: ComfyUI
+  host: 127.0.0.1
+  port: 8188
+  extra_args: []
+
+defaults:
+  ckpt: realisticVision_v51_fp16_noema.safetensors
+  vae: vae-ft-mse-840000-ema-pruned.safetensors
+  prefix: ""
+  loras: []
+  steps: 30
+  cfg: 6.0
+  sampler: dpmpp_2m
+  scheduler: karras
+  denoise: [0.2, 0.3]
+  seeds: [11, 22]
+  controls:
+    - {type: canny, model: control_v11p_sd15_canny_fp16.safetensors, strength: 0.8, end: 0.8, low: 0.15, high: 0.4}
+  negative: >-
+    3d render, cgi, cartoon, anime, digital art, color, oversaturated, lowres, blurry, jpeg artifacts,
+    watermark, logo, frame, border, deformed, misspelled, gibberish
+
+jobs:
+  # ---------------- drawn ----------------
+  - name: drawn_words_a              # base: prompts_v2 rv51 s303 (pen drawing, sparse fake words)
+    prompt: >-
+      pencil and ink drawing of a human eye on grey paper, a few handwritten words in ink,
+      graphite shading, sketchbook page, black and white
+    redraw: {boxes: [[140, 0, 600, 95], [510, 420, 258, 92]], feather: 10}
+    collage:
+      canvas: [768, 512]
+      layers:
+        - {src: outputs/eval/prompts_v2/images/rv51/p07_eye_words_macro_s303.png}
+        - {src: "#c3c2c0", box: [140, 0, 560, 88], feather: 0, where_dark: [0.5, 0.7]}  # erase fake words: ink only
+        - {src: "#c1c0bf", box: [688, 48, 66, 104], feather: 0, where_dark: [0.5, 0.7]}
+        - {src: "#bdbcbb", box: [686, 226, 50, 56], feather: 0, where_dark: [0.5, 0.7]}
+        - {src: "#b8b6b4", box: [548, 412, 214, 96], feather: 0, where_dark: [0.5, 0.7]}
+        - {src: "@text", text: "it was looking before you came in", font: segoescb.ttf, size: 30, ink: 0.2,
+           color: "#14110f", box: [150, 14, 610, 70], rotate: -2, blend: multiply}
+        - {src: "@text", text: "don't blink", font: segoescb.ttf, size: 34, ink: 0.2,
+           color: "#14110f", box: [548, 432, 220, 70], rotate: 3, blend: multiply}
+
+  - name: drawn_words_b              # base: prompts_v2 rv51 s202 (drawing framed by fake script)
+    prompt: >-
+      pencil and ink drawing of a human eye on white paper, handwritten letter in ink around it,
+      graphite shading, sketchbook page, black and white
+    redraw: {boxes: [[0, 0, 768, 96], [0, 96, 128, 330]], feather: 10}
+    collage:
+      canvas: [768, 512]
+      layers:
+        - {src: outputs/eval/prompts_v2/images/rv51/p07_eye_words_macro_s202.png}
+        - {src: "#c9c8c7", box: [0, 0, 768, 92], feather: 0, where_dark: [0.5, 0.7]}  # erase fake script: ink only
+        - {src: "#c6c5c4", box: [0, 80, 122, 420], feather: 0, where_dark: [0.5, 0.7]}
+        - {src: "#c8c7c6", box: [122, 84, 120, 46], feather: 0, where_dark: [0.5, 0.7]}
+        - {src: "#c8c7c6", box: [590, 70, 178, 60], feather: 0, where_dark: [0.5, 0.7]}
+        - {src: "@text", text: "I drew it so it would stop watching me.\nit didn't.", font: segoescb.ttf,
+           size: 28, spacing: 1.35, ink: 0.2, color: "#14110f", box: [44, 4, 720, 90], rotate: -2, blend: multiply}
+        - {src: "@text", text: "it knows\nwhere\nyou sleep", font: segoescb.ttf, size: 24, spacing: 1.4,
+           ink: 0.2, color: "#14110f", box: [8, 150, 124, 130], rotate: -7, blend: multiply}
+
+  # ---------------- real ----------------
+  # v1 of these looked pasted on (flat sticker, caption-like text). Naturalness rule: build the
+  # intervention OUT OF the photo, not on top of it.
+  #   words:   set along a circle concentric with the iris (follows the eyeball), thin ink, softened to
+  #            the photo's focus, low opacity so the wet sheen stays on top
+  #   yinyang: no painted symbol — the iris's own fibres re-toned under a taijitu mask (light lobe lifted,
+  #            dark lobe sunk); the real pupil is the dark dot; nothing changes under the eyelid
+  # Geometry of the base (s505): iris centre (378, 252), radius ~162; pupil (380, 215); lid edge y ~128.
+  - name: real_words
+    prompt: >-
+      extreme close-up macro photograph of a human eye, tiny handwritten words in ink on the white of
+      the eye curving around the iris, wet glint, eyelashes, black and white, grainy 35mm film
+    denoise: [0.15, 0.25, 0.35]
+    controls:
+      - {type: canny, model: control_v11p_sd15_canny_fp16.safetensors, strength: 0.6, end: 0.7, low: 0.15, high: 0.4}
+    redraw: {boxes: [[520, 140, 160, 250]], feather: 12}
+    collage:
+      canvas: [768, 512]
+      layers:
+        - {src: outputs/render/eyes_v1/real_base_rv51/d1.0_s505.png}
+        - {src: "@arctext", text: "still here", font: segoepr.ttf, size: 23, center: [378, 252], radius: 192,
+           angle: -24, tracking: 1, color: "#1b1918", ink: 0.4, blur: 1.1, blend: multiply, opacity: 0.72,
+           feather: 0}
+
+  - name: real_yinyang
+    prompt: >-
+      extreme close-up macro photograph of a human eye with a two-toned iris, one half pale grey and one
+      half almost black, divided by an s-shaped curve, iris fibres, wet glint on the cornea, eyelashes,
+      black and white, grainy 35mm film
+    denoise: [0.2, 0.3, 0.4]
+    controls:
+      - {type: canny, model: control_v11p_sd15_canny_fp16.safetensors, strength: 0.5, end: 0.6, low: 0.2, high: 0.5}
+    redraw: {boxes: [[205, 110, 350, 290]], feather: 14}
+    collage:
+      canvas: [768, 512]
+      layers:
+        - {src: outputs/render/eyes_v1/real_base_rv51/d1.0_s505.png}
+        - {src: "@canvas", box: [226, 102, 310, 310], feather: 0, mask_src: assets/shapes/yin_yang_nodots.png,
+           mask_blur: 2.5, levels: {in: [0.06, 0.5], out: [0.34, 0.74]}, where_bright: [0.07, 0.14],
+           where_dark: [0.42, 0.58], clip: [0, 128, 768, 384], clip_feather: 5}   # light lobe: iris lifted, pupil kept
+        - {src: "@canvas", box: [226, 102, 310, 310], feather: 0, mask_src: assets/shapes/yin_yang_nodots.png,
+           mask_invert: true, mask_blur: 2.5, levels: {in: [0.04, 0.6], out: [0.03, 0.2]},
+           where_dark: [0.42, 0.58], clip: [0, 128, 768, 384], clip_feather: 5}   # dark lobe: iris sunk, texture kept
+        - {src: "@canvas", box: [360, 312, 42, 42], mask: ellipse, feather: 5, rough: 2,
+           levels: {in: [0.0, 0.25], out: [0.36, 0.72]}}                          # light dot: a pale fleck in the dark lobe

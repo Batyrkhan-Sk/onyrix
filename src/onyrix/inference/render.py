@@ -86,6 +86,9 @@ def main() -> None:
     for j in jobs:
         out = root / j["name"]
         out.mkdir(parents=True, exist_ok=True)
+        if not j.get("init") and not j.get("collage"):     # plain txt2img job: `size: [w, h]`, no init image
+            Image.new("RGB", tuple(j.get("size", [512, 768])), "gray").save(out / "collage.png")
+            continue
         img = Image.open(j["init"]).convert("RGB") if j.get("init") else build(j["collage"])
         w, h = (img.width // 64) * 64, (img.height // 64) * 64           # SD1.5 needs multiples of 8; 64 is safe
         img.crop((0, 0, w, h)).save(out / "collage.png")
@@ -103,11 +106,14 @@ def main() -> None:
                       root / "comfyui.log", c.get("extra_args")) as client:
         for j in jobs:
             out = root / j["name"]
-            init_name = client.upload_image(out / "collage.png", f"onyrix_{j['name']}.png")
+            t2i = not j.get("init") and not j.get("collage")
+            init_name = None if t2i else client.upload_image(out / "collage.png", f"onyrix_{j['name']}.png")
             mask_name = (client.upload_image(out / "mask.png", f"onyrix_{j['name']}_mask.png")
                          if j.get("redraw") else None)
             denoises, seeds = j.get("denoise", d["denoise"]), j.get("seeds", d["seeds"])
-            cns = controls_for(j)
+            if t2i:
+                denoises = [1.0]
+            cns = [] if t2i else controls_for(j)
             controls = []
             for c_ in cns:
                 if c_["type"] == "depth":
@@ -126,11 +132,12 @@ def main() -> None:
                         continue
                     spec = Txt2ImgSpec(
                         ckpt=d["ckpt"], vae=d.get("vae"), seed=seed,
-                        prompt=d.get("prefix", "") + " ".join(j["prompt"].split()),
+                        prompt=j.get("prefix", d.get("prefix", "")) + " ".join(j["prompt"].split()),
                         negative=" ".join(j.get("negative", d["negative"]).split()),
                         steps=j.get("steps", d["steps"]), cfg=d["cfg"], sampler=d["sampler"],
                         scheduler=d["scheduler"],
                         loras=[LoraSpec(**l) for l in j.get("loras", d.get("loras", []))],
+                        width=j.get("size", [512, 768])[0], height=j.get("size", [512, 768])[1],
                         init_image=init_name, denoise=dn, upscale_by=j.get("upscale_by", 1.0),
                         tiled_vae=j.get("tiled_vae", False), controls=controls, mask_image=mask_name,
                         filename_prefix=f"render/{j['name']}/d{dn}_s{seed}")

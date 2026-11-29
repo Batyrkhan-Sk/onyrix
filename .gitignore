@@ -17,3 +17,7 @@ data/train/
 
 # third-party reference screenshots: direction only, keep local
 references/
+
+# picked renders: images stay local (derived from CC BY-SA photos), the pick list is tracked
+data/world_picks/*
+!data/world_picks/picks.jsonl
