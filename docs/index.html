@@ -141,7 +141,7 @@ dialog .x{position:absolute;top:12px;right:max(16px,3vw)}
   <section data-view="works">
     <div class="top">
       <h1>Works</h1>
-      <p class="lede">Eighteen places that shouldn’t be here. <span class="hov">Hover</span><span class="tap">Tap</span> to find out what’s wrong.</p>
+      <p class="lede">Fifteen places that shouldn’t be here. <span class="hov">Hover</span><span class="tap">Tap</span> to find out what’s wrong.</p>
     </div>
     <div class="works" id="grid"></div>
   </section>
@@ -171,14 +171,11 @@ dialog .x{position:absolute;top:12px;right:max(16px,3vw)}
 {
   const W = [
     { f: 'cloud_bath', w: 896, h: 1120, t: 'Cloud bath', c: 'Forecast: overcast, with bubbles.', a: 'A yellow bathtub overflowing with white cloud in a coral-tiled room with a round window onto blue sky' },
-    { f: 'washers', w: 896, h: 1120, t: 'Cold wash', c: 'One ocean per load.', a: 'Three mint-green washing machines on a lawn, a sea horizon behind each round door' },
-    { f: 'parasol', w: 896, h: 1120, t: 'Best spot on the beach', c: 'The beach is somewhere else.', a: 'A yellow and white parasol and a folding chair standing on the surface of turquoise water' },
+    { f: 'escalator', w: 896, h: 1120, t: 'Level two', c: 'Please hold the handrail.', a: 'An escalator rising from a lawn and ending in mid-air under a blue sky, a potted palm beside it' },
+    { f: 'village_wave', w: 832, h: 1216, t: 'Rising prices', c: 'The higher houses have the view, and no one can get to them.', a: 'A village of white houses on a slope that curls up and over into the sky' },
     { f: 'hurricane_eye', w: 1200, h: 800, t: 'Hurricane eye', c: 'A colossal ring of cloud around a soft, sunlit meadow, built from three real photographs.', a: 'A ring of towering cloud encircling a calm green meadow under blue sky' },
     { f: 'tilted_lighthouse', w: 800, h: 1200, t: 'Tilted lighthouse', c: 'A lighthouse leans into a rolling storm.', a: 'A striped lighthouse tilted steeply into a dark, stormy sea under a low roll cloud' },
-    { f: 'village_wave', w: 832, h: 1216, t: 'Rising prices', c: 'The higher houses have the view, and no one can get to them.', a: 'A village of white houses on a slope that curls up and over into the sky' },
-    { f: 'escalator', w: 896, h: 1120, t: 'Level two', c: 'Please hold the handrail.', a: 'An escalator rising from a lawn and ending in mid-air under a blue sky, a potted palm beside it' },
     { f: 'cavern_lawn', w: 832, h: 1216, t: 'Cavern lawn', c: 'Somebody mows this. Nobody knows who.', a: 'A ringed lawn inside a carved cavern open to the sky, one person in the centre' },
-    { f: 'hedge_van', w: 896, h: 1120, t: 'Second car', c: 'Runs on water.', a: 'A small cream car parked in front of a van clipped out of hedge on a green hill' },
     { f: 'ocean_boat', w: 1200, h: 800, t: 'Ocean overhead', c: 'The sea hangs above the fields, and a fishing boat drifts in it.', a: 'An ocean hanging in the sky above fields, with a small boat drifting in it' },
     { f: 'hanging_forest', w: 800, h: 1200, t: 'Hanging forest', c: 'A forest grows upside down above a ruined abbey.', a: 'A forest hanging upside down in the sky above a ruined abbey' },
     { f: 'sky_pier', w: 832, h: 1216, t: 'Long walk', c: 'The pier ran out of sea and kept going.', a: 'A wooden pier that leaves the sea and climbs into the sky, one person at the very top' },
@@ -215,10 +212,10 @@ dialog .x{position:absolute;top:12px;right:max(16px,3vw)}
   // Home: five columns drifting vertically, alternate ones against the others.
   const cols = [
     { d: 82, n: ['cloud_bath', 'hurricane_eye', 'tower_in_sea', 'sky_pier'] },
-    { d: 98, n: ['village_wave', 'ocean_boat', 'washers', 'spiral_stair'] },
-    { d: 88, n: ['parasol', 'cloud_walls', 'cavern_lawn', 'cathedral_in_fog'] },
-    { d: 104, n: ['escalator', 'hanging_forest', 'sea_wall', 'ship_in_fog'] },
-    { d: 92, n: ['hedge_van', 'tilted_lighthouse', 'cloud_bath', 'ocean_boat'] }
+    { d: 98, n: ['village_wave', 'ocean_boat', 'cathedral_in_fog', 'spiral_stair'] },
+    { d: 88, n: ['cavern_lawn', 'cloud_walls', 'ship_in_fog', 'tilted_lighthouse'] },
+    { d: 104, n: ['escalator', 'hanging_forest', 'cloud_bath', 'tower_in_sea'] },
+    { d: 92, n: ['tilted_lighthouse', 'sea_wall', 'hurricane_eye', 'cathedral_in_fog'] }
   ];
   const mq = document.getElementById('mq');
   mq.setAttribute('aria-hidden', 'true');
