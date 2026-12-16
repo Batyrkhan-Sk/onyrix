@@ -1,0 +1,26 @@
+# Creatures v0: a colossal animal at rest in an empty landscape, overcast, like a still from a 1970s film;
+# one adult seen from behind gives the scale. Reference batch 5 (last image), our own animals. Prompt only.
+# Run:  python -m onyrix.inference.prompts --config configs/render/creatures_v0.yaml --out outputs/render/creatures_v0_klein --seeds 11 22 33 --size 896 1120
+
+comfy: {dir: ComfyUI, host: 127.0.0.1, port: 8188, extra_args: []}
+
+jobs:
+  - name: b_whale
+    prompt: >-
+      Still from a 1970s film, 35mm, muted colours. A colossal old sperm whale the size of a hill lies asleep on a grassy
+      inland plain full of tiny pale pink flowers, its scarred, wrinkled grey head resting on the ground and filling most
+      of the picture, its small closed eye far above the ground. In the foreground one adult in a long beige raincoat
+      stands with their back to the camera, holding a closed umbrella, only as tall as the whale's lower jaw.
+      Flat overcast white sky, bare dark hills far behind, fine grain, real photograph.
+  - name: b_tortoise
+    prompt: >-
+      Still from a 1970s film, 35mm, muted colours. A colossal ancient tortoise, as large as a mountain, rests on a wide
+      treeless moor with its eyes closed, its cracked wrinkled neck and head lying on the grass in front, its shell
+      overgrown with moss, small trees and mist. In the foreground one adult in a dark grey overcoat stands with their
+      back to the camera, smaller than one of its claws. Flat overcast sky, fine grain, real photograph.
+  - name: b_heron
+    prompt: >-
+      Still from a 1970s film, 35mm, muted colours. A colossal grey heron, taller than a church tower, stands motionless
+      in shallow water at the edge of a foggy marsh, its thin legs like pylons, its head lost in the low fog, every
+      feather visible. Near one of its feet a single adult in a long black coat stands on a narrow wooden jetty with
+      their back to the camera. Flat grey light, pale empty sky, fine grain, real photograph.

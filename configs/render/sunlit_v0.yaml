@@ -1,0 +1,69 @@
+# Sunlit v0: reference batch 5, prompt only with FLUX.2 klein. Two looks, our own ideas in each:
+#   c_*  colour still lifes: one or two objects, flat saturated colour, one hard sun, empty space
+#   s_*  colossal weathered stone in sculpted green land by the sea, one tiny robed adult
+# Prompts describe the shape literally (see colossal_v0b.yaml).
+# Run:  python -m onyrix.inference.prompts --config configs/render/sunlit_v0.yaml --out outputs/render/sunlit_v0_klein --seeds 11 22 33 --size 896 1120
+
+comfy: {dir: ComfyUI, host: 127.0.0.1, port: 8188, extra_args: []}
+
+jobs:
+  - name: c_washers
+    prompt: >-
+      Surreal minimal colour photograph on slide film. Three mint-green retro washing machines stand side by side on a
+      perfectly mown lawn under an empty deep blue sky. Behind the round glass door of each machine there is no laundry
+      but a piece of real sea, with one straight horizon line running through all three portholes at the same height.
+      Low hard sun from the left, long crisp shadows on the grass, saturated flat colours, lots of empty space, fine grain.
+  - name: c_hedge_car
+    prompt: >-
+      Surreal minimal colour photograph on slide film. On a smooth mown green hill under an empty blue sky, a small cream
+      1980s hatchback with no badges is parked on the left. Directly behind its bumper, on the right, stands a dense
+      garden hedge clipped into exactly the same car, same size, same windows and wheels, all made of small green leaves.
+      Side view, hard sunlight, crisp shadows, saturated flat colours, lots of empty space, fine grain.
+  - name: c_parasol
+    prompt: >-
+      Surreal minimal colour photograph on slide film. A lemon-yellow and white striped beach parasol and one folding
+      chair stand upright on the surface of open turquoise water, as if the water were solid ground, the chair legs just
+      touching the ripples. Their hard dark shadows lie flat across the water. No land, no horizon, water fills the whole
+      picture, seen from slightly above. Strong sun, saturated flat colours, fine grain.
+  - name: c_bathtub
+    prompt: >-
+      Surreal minimal colour photograph on slide film. The corner of a room covered in square coral-pink tiles. A pale
+      yellow bathtub stands against the wall, filled to the brim with a thick white cumulus cloud that swells over the
+      edge and spills down onto the blue and white chequered floor. Above it a round hole in the tiled wall opens
+      straight onto blue sky. Hard sunlight falling in from the left, crisp diagonal shadow, saturated flat colours, fine grain.
+  - name: c_escalator
+    prompt: >-
+      Surreal minimal colour photograph on slide film. A single shiny chrome escalator with a red rubber handrail rises
+      out of a mown green lawn and climbs diagonally into an empty cobalt blue sky, where it simply stops in mid-air.
+      No building anywhere. One potted palm stands at its foot. Hard low sun, long crisp shadow of the escalator on the
+      grass, saturated flat colours, lots of empty space, fine grain.
+  - name: s_ear
+    prompt: >-
+      Surreal 35mm film photograph. A colossal human ear carved from weathered grey-brown rock, as tall as a cathedral,
+      stands upright on a smooth green coastal hill, covered in white lichen. A narrow pale dirt path winds in curves up
+      the grass and goes straight into the dark opening of the ear. One tiny adult in a long ochre robe walks on the path.
+      Calm blue sea and hazy sky behind, clear sunlight, real photograph, fine grain.
+  - name: s_mouth
+    prompt: >-
+      Surreal 35mm film photograph. A huge sea cliff of dark weathered basalt, and carved into it only a pair of closed
+      human lips, fifty metres wide, made of the same rock with lichen and cracks. Green meadow with small yellow flowers
+      in front, one tiny adult in a long white dress standing with their back to the camera, facing the lips.
+      Blue sea to one side, clear sunlight, real photograph, fine grain.
+  - name: s_sunk_head
+    prompt: >-
+      Surreal 35mm film photograph. A field of many smooth, round, mown grass mounds, row behind row like frozen waves,
+      reaching to a flat blue sea. Among them a colossal ancient stone head has sunk into the ground up to just below the
+      eyes: only the forehead, brow and closed eyelids show above the grass, weathered brown rock with lichen.
+      One tiny adult in a black robe stands in the foreground. Clear sky, low sun, long soft shadows, real photograph, fine grain.
+  - name: s_sleepers
+    prompt: >-
+      Surreal 35mm film photograph. Five colossal weathered stone heads lie on their backs side by side in a row on a
+      green hillside, all in the same pose, faces pointing up to the sky, their noses, lips and chins making a repeating
+      skyline that shrinks into the distance. The grass below them is cut into smooth flowing terraces.
+      One tiny adult in a long white robe walks below. Deep blue sky, clear side sunlight, real photograph, fine grain.
+  - name: s_hand
+    prompt: >-
+      Surreal 35mm film photograph. A colossal human hand of weathered grey stone rises out of a calm blue sea, palm
+      up, as large as an island, and the hollow of the palm holds a small bright green meadow with one tree. In front, a
+      green grassy shore with one tiny adult in a dark red cloak, seen from behind. Pale hazy sky, clear sunlight,
+      real photograph, fine grain.

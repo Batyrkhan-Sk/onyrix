@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Onyrix</title>
 <meta name="claude:search" content="A two-page gallery website for Onyrix, surreal photographs of impossible places made to look like analog film: a lighthouse leaning into a storm, an ocean hanging in the sky, walls of cloud on a meadow, towers and ships in fog. The home page is a wall of photo columns drifting up and down; the works page is a quiet masonry grid where each picture's title and story appear only on hover; Warm yellow ground, serif titles, film grain.">
-<meta name="description" content="Photographs of places that cannot exist: surreal scenes built from real photographs and re-photographed by a small local diffusion model to look like analog film.">
+<meta name="description" content="Photographs of places that cannot exist: surreal scenes made on a laptop to look like analog film.">
 <meta property="og:title" content="Onyrix: photographs of places that cannot exist">
-<meta property="og:description" content="Surreal scenes built from real photographs and re-photographed to look like analog film.">
+<meta property="og:description" content="Surreal scenes made on a laptop to look like analog film.">
 <meta property="og:image" content="https://batyrkhan-sk.github.io/onyrix/images/hurricane_eye.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -87,7 +87,8 @@ nav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--acc)}
   transition:opacity .5s calc(var(--n) * 30ms + 380ms),transform .7s cubic-bezier(.2,.8,.2,1) calc(var(--n) * 30ms + 380ms)}
 .mq .ph .info span.c,.mq .ph .info hr{display:none}
 .mq .ph .info{padding:60px 14px 12px}.mq .ph .info b{font-size:21px}
-@media(hover:none){.ph .info{display:none}}
+.tap{display:none}
+@media(hover:none){.ph .info,.hov{display:none}.tap{display:inline}}
 
 /* works: justified rows, every photo in a row the same height, none cropped */
 .works{--g:clamp(12px,1.8vw,26px);display:grid;gap:var(--g);padding:0 var(--gut) clamp(48px,6vw,96px)}
@@ -103,7 +104,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 20px}
 dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#0b0b0c;color:#e9e7e2}
 dialog::backdrop{background:#0b0b0c}
 dialog[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
-dialog .stage{display:grid;place-items:center;padding:56px 16px 8px;min-height:0}
+dialog .stage{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;padding:56px 16px 8px;min-height:0}
 dialog .stage img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 dialog .bar{display:flex;align-items:center;gap:16px;padding:12px max(16px,3vw) max(16px,env(safe-area-inset-bottom,0px))}
 dialog .cap{flex:1;font-size:15px;color:#a9aaac}
@@ -130,7 +131,7 @@ dialog .x{position:absolute;top:12px;right:max(16px,3vw)}
     <div class="top">
       <h1>Nah, this can’t exist.</h1>
       <div>
-        <p class="lede">Real photos. Impossible places. Look twice.</p>
+        <p class="lede">Places no camera has ever seen. Look twice.</p>
         <a class="go" href="#works">See the works <span aria-hidden="true">→</span></a>
       </div>
     </div>
@@ -140,7 +141,7 @@ dialog .x{position:absolute;top:12px;right:max(16px,3vw)}
   <section data-view="works">
     <div class="top">
       <h1>Works</h1>
-      <p class="lede">Nine places that shouldn’t be here. Hover to find out what’s wrong.</p>
+      <p class="lede">Twenty-four places that shouldn’t be here. <span class="hov">Hover</span><span class="tap">Tap</span> to find out what’s wrong.</p>
     </div>
     <div class="works" id="grid"></div>
   </section>
@@ -148,7 +149,7 @@ dialog .x{position:absolute;top:12px;right:max(16px,3vw)}
 </main>
 
 <footer>
-  <span>Onyrix · images <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, code MIT</span>
+  <span>Onyrix · images <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, code MIT<span id="counted" hidden> · visits counted without cookies</span></span>
   <span class="links">
     <a href="https://github.com/Batyrkhan-Sk/onyrix/blob/main/docs/CREDITS.md">Photo credits</a>
     <a href="https://github.com/Batyrkhan-Sk/onyrix">Source on GitHub</a>
@@ -169,14 +170,29 @@ dialog .x{position:absolute;top:12px;right:max(16px,3vw)}
 <script>
 {
   const W = [
+    { f: 'sunk_head', w: 896, h: 1120, t: 'Deep sleeper', c: 'He asked for five more minutes.', a: 'A colossal stone head with closed eyes sunk among round grassy mounds by the sea, a person in black in front' },
+    { f: 'cloud_bath', w: 896, h: 1120, t: 'Cloud bath', c: 'Forecast: overcast, with bubbles.', a: 'A yellow bathtub overflowing with white cloud in a coral-tiled room with a round window onto blue sky' },
+    { f: 'tortoise', w: 896, h: 1120, t: 'Commuter', c: 'It set off in the last ice age and is making good time.', a: 'A colossal moss-covered tortoise asleep on a misty moor, a person in a grey coat standing before it' },
     { f: 'hurricane_eye', w: 1200, h: 800, t: 'Hurricane eye', c: 'A colossal ring of cloud around a soft, sunlit meadow, built from three real photographs.', a: 'A ring of towering cloud encircling a calm green meadow under blue sky' },
     { f: 'tilted_lighthouse', w: 800, h: 1200, t: 'Tilted lighthouse', c: 'A lighthouse leans into a rolling storm.', a: 'A striped lighthouse tilted steeply into a dark, stormy sea under a low roll cloud' },
-    { f: 'cloud_walls', w: 800, h: 1200, t: 'Cloud walls', c: 'Two pillars of cloud stand on the meadow.', a: 'Two towering walls of cloud standing on a green meadow' },
-    { f: 'ship_in_fog', w: 512, h: 768, t: 'Wreck in the fog', c: 'Dreamed from a text prompt alone, no collage.', a: 'The bow of a wreck looming out of thick fog on a wet beach' },
+    { f: 'parasol', w: 896, h: 1120, t: 'Best spot on the beach', c: 'The beach is somewhere else.', a: 'A yellow and white parasol and a folding chair standing on the surface of turquoise water' },
+    { f: 'stone_lips', w: 896, h: 1120, t: 'No comment', c: 'The cliff has been asked many times.', a: 'A sea cliff of dark rock with a giant pair of closed lips carved in it, a woman in white looking up' },
+    { f: 'washers', w: 896, h: 1120, t: 'Cold wash', c: 'One ocean per load.', a: 'Three mint-green washing machines on a lawn, a sea horizon behind each round door' },
+    { f: 'village_wave', w: 832, h: 1216, t: 'Rising prices', c: 'The higher houses have the view, and no one can get to them.', a: 'A village of white houses on a slope that curls up and over into the sky' },
+    { f: 'whale', w: 896, h: 1120, t: 'Wrong turn', c: 'It is resting. Nobody wants to be the one to mention the sea.', a: 'A colossal whale lying in a field of pink flowers, a person in a raincoat with an umbrella' },
+    { f: 'cavern_lawn', w: 832, h: 1216, t: 'Cavern lawn', c: 'Somebody mows this. Nobody knows who.', a: 'A ringed lawn inside a carved cavern open to the sky, one person in the centre' },
+    { f: 'escalator', w: 896, h: 1120, t: 'Level two', c: 'Please hold the handrail.', a: 'An escalator rising from a lawn and ending in mid-air under a blue sky, a potted palm beside it' },
     { f: 'ocean_boat', w: 1200, h: 800, t: 'Ocean overhead', c: 'The sea hangs above the fields, and a fishing boat drifts in it.', a: 'An ocean hanging in the sky above fields, with a small boat drifting in it' },
     { f: 'hanging_forest', w: 800, h: 1200, t: 'Hanging forest', c: 'A forest grows upside down above a ruined abbey.', a: 'A forest hanging upside down in the sky above a ruined abbey' },
-    { f: 'tower_in_sea', w: 512, h: 768, t: 'Tower in the sea', c: 'Dreamed from a text prompt alone, no collage.', a: 'A lone tower rising out of open sea' },
+    { f: 'sky_pier', w: 832, h: 1216, t: 'Long walk', c: 'The pier ran out of sea and kept going.', a: 'A wooden pier that leaves the sea and climbs into the sky, one person at the very top' },
+    { f: 'sleepers', w: 896, h: 1120, t: 'Sunday', c: 'Five heads, no alarm.', a: 'Five colossal stone heads lying face up in a row on a terraced green hill, a person in white walking below' },
+    { f: 'hedge_van', w: 896, h: 1120, t: 'Second car', c: 'Runs on water.', a: 'A small cream car parked in front of a van clipped out of hedge on a green hill' },
+    { f: 'cloud_walls', w: 800, h: 1200, t: 'Cloud walls', c: 'Two pillars of cloud stand on the meadow.', a: 'Two towering walls of cloud standing on a green meadow' },
+    { f: 'ring_road', w: 832, h: 1216, t: 'Ring road', c: 'No exits for the next twenty gates.', a: 'A track running through a long row of giant concrete rings towards a circle of white light' },
+    { f: 'sea_wall', w: 832, h: 1216, t: 'Sea wall', c: 'It is holding back the mountain.', a: 'A colossal white wall of buttresses rising from the sea beyond a beach with one tiny figure' },
     { f: 'cathedral_in_fog', w: 512, h: 768, t: 'Cathedral in the fog', c: 'Dreamed from a text prompt alone, no collage.', a: 'A gothic cathedral spire among pines, fading into fog' },
+    { f: 'ship_in_fog', w: 512, h: 768, t: 'Wreck in the fog', c: 'Dreamed from a text prompt alone, no collage.', a: 'The bow of a wreck looming out of thick fog on a wet beach' },
+    { f: 'tower_in_sea', w: 512, h: 768, t: 'Tower in the sea', c: 'Dreamed from a text prompt alone, no collage.', a: 'A lone tower rising out of open sea' },
     { f: 'spiral_stair', w: 512, h: 768, t: 'Stair into the cloud', c: 'Dreamed from a text prompt alone, no collage.', a: 'A spiral staircase climbing up into cloud, in black and white' }
   ];
   const by = Object.fromEntries(W.map((x, k) => [x.f, k]));
@@ -194,21 +210,21 @@ dialog .x{position:absolute;top:12px;right:max(16px,3vw)}
   const photo = (k, lazy, quiet) => {
     const x = W[k];
     return `<a class="ph" href="images/${x.f}.jpg" data-k="${k}" style="--r:${(x.w / x.h).toFixed(4)}"${quiet ? ' tabindex="-1"' : ''}>` +
-      `<img src="images/${x.f}.jpg" width="${x.w}" height="${x.h}" alt="${quiet ? '' : esc(x.a)}"${lazy ? ' loading="lazy"' : ''} decoding="async">` +
+      `<img src="images/${quiet ? 'thumb/' : ''}${x.f}.jpg" width="${x.w}" height="${x.h}" alt="${quiet ? '' : esc(x.a)}"${lazy ? ' loading="lazy"' : ''} decoding="async">` +
       `<span class="info" aria-hidden="true" style="--n:${x.t.length}">${letters(x.t)}<hr><span class="c">${esc(x.c)}</span></span></a>`;
   };
 
-  // Works: three rows of three, words only on hover.
-  document.getElementById('grid').innerHTML = [[0, 1, 2], [3, 4, 5], [6, 7, 8]]
-    .map(r => `<div class="row">${r.map(k => photo(k, true, false)).join('')}</div>`).join('');
+  // Works: rows of three, words only on hover.
+  document.getElementById('grid').innerHTML = Array.from({ length: Math.ceil(W.length / 3) }, (_, r) =>
+    `<div class="row">${W.slice(r * 3, r * 3 + 3).map((_, c) => photo(r * 3 + c, true, false)).join('')}</div>`).join('');
 
   // Home: five columns drifting vertically, alternate ones against the others.
   const cols = [
-    { d: 70, n: ['tilted_lighthouse', 'hurricane_eye', 'ship_in_fog', 'hanging_forest'] },
-    { d: 86, n: ['ocean_boat', 'spiral_stair', 'cloud_walls', 'tower_in_sea'] },
-    { d: 76, n: ['cathedral_in_fog', 'hurricane_eye', 'tilted_lighthouse', 'ocean_boat'] },
-    { d: 92, n: ['tower_in_sea', 'hanging_forest', 'ocean_boat', 'cathedral_in_fog'] },
-    { d: 80, n: ['cloud_walls', 'ship_in_fog', 'spiral_stair', 'hurricane_eye'] }
+    { d: 96, n: ['sunk_head', 'hurricane_eye', 'washers', 'tilted_lighthouse', 'sky_pier'] },
+    { d: 110, n: ['cloud_bath', 'village_wave', 'ocean_boat', 'whale', 'tower_in_sea'] },
+    { d: 102, n: ['tortoise', 'parasol', 'cloud_walls', 'ring_road', 'stone_lips'] },
+    { d: 116, n: ['escalator', 'hanging_forest', 'sleepers', 'cavern_lawn', 'ship_in_fog'] },
+    { d: 106, n: ['hedge_van', 'cathedral_in_fog', 'sea_wall', 'hurricane_eye', 'spiral_stair'] }
   ];
   const mq = document.getElementById('mq');
   mq.setAttribute('aria-hidden', 'true');
@@ -227,8 +243,28 @@ dialog .x{position:absolute;top:12px;right:max(16px,3vw)}
       a.dataset.to === name ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     scrollTo(0, 0);
   };
-  addEventListener('hashchange', route);
+  addEventListener('hashchange', () => { route(); visit(); });
+
+  // Visitor counter (GoatCounter: no cookies). Put the account's code here, e.g. 'onyrix' for
+  // https://onyrix.goatcounter.com, where the visits are shown. Empty = nothing is loaded or sent.
+  // To leave your own visits out, open the site once with #toggle-goatcounter at the end of the address.
+  const COUNTER = '';
+  const count = o => { if (window.goatcounter && goatcounter.count) goatcounter.count(o); };
+  const visit = () => {
+    const name = document.querySelector('[data-view].on').dataset.view;
+    count({ path: '/' + name, title: name === 'home' ? 'Home' : 'Works' });
+  };
   route();
+  if (COUNTER) {
+    const s = document.createElement('script');
+    s.src = 'https://gc.zgo.at/count.js';
+    s.async = true;
+    s.dataset.goatcounter = `https://${COUNTER}.goatcounter.com/count`;
+    s.dataset.goatcounterSettings = '{"no_onload":true}';
+    s.onload = visit;
+    document.head.append(s);
+    document.getElementById('counted').hidden = false;
+  }
 
   // Lightbox.
   const lb = document.getElementById('lb');
@@ -253,6 +289,7 @@ dialog .x{position:absolute;top:12px;right:max(16px,3vw)}
       e.preventDefault();
       show(+a.dataset.k);
       lb.showModal();
+      count({ path: 'photo: ' + W[i].t, title: W[i].t, event: true });
     });
     document.getElementById('lb-prev').onclick = () => show(i - 1);
     document.getElementById('lb-next').onclick = () => show(i + 1);
