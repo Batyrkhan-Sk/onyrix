@@ -1,0 +1,68 @@
+# Colossal v1 — reference batch 4 direction: impossible geometry in plain daylight, one tiny person.
+# The shape comes from a ray-marched blockout (src/onyrix/inference/scenes.py) with an exact depth map;
+# the model only has to photograph it. Baseline without geometry: colossal_v0.yaml.
+# Run:  python -m onyrix.inference.render --config configs/render/colossal_v1.yaml
+
+output_root: outputs/render/colossal_v1
+
+comfy: {dir: ComfyUI, host: 127.0.0.1, port: 8188, extra_args: []}
+
+defaults:
+  ckpt: realisticVision_v51_fp16_noema.safetensors
+  vae: vae-ft-mse-840000-ema-pruned.safetensors
+  prefix: "onyrix photo, "
+  loras: [{name: onyrix_photo_v1/onyrix_photo_v1-000004.safetensors, strength_model: 0.7, strength_clip: 0.7}]
+  steps: 30
+  cfg: 6.5
+  sampler: dpmpp_2m
+  scheduler: karras
+  denoise: [0.6, 0.75]
+  seeds: [11, 22]
+  controls:
+    - {type: depth, model: control_v11f1p_sd15_depth_fp16.safetensors, strength: 0.85, end: 0.9}
+    - {type: canny, model: control_v11p_sd15_canny_fp16.safetensors, strength: 0.4, end: 0.5, low: 0.15, high: 0.4}
+  negative: >-
+    illustration, painting, drawing, 3d render, cgi, video game, cartoon, anime, digital art, plastic, waxy, glossy,
+    bloom, lowres, blurry, jpeg artifacts, watermark, text, logo, frame, border, deformed, crowd, child
+
+jobs:
+  - name: village_wave
+    blockout: village_wave
+    prompt: >-
+      an old whitewashed hillside village with terracotta roofs covering an enormous curved mountainside, hundreds of
+      small stone houses, wildflower meadow in front, one tiny person, deep blue sky, hard sunlight, 35mm film photograph
+  - name: sea_organ
+    blockout: sea_organ
+    prompt: >-
+      colossal weathered white chalk cliffs shaped into tall rounded columns standing in the sea, eroded limestone,
+      beach with one tiny person, turquoise water, deep blue sky, hard sunlight, 35mm film photograph
+  - name: echo_lawn
+    blockout: echo_lawn
+    prompt: >-
+      a mown lawn with concentric rings inside a gigantic round limestone cavern with an open roof, carved galleries in
+      the rock, hanging plants, shrubs, one tiny person, shaft of sunlight, 35mm film photograph
+  - name: sleeping_hill
+    blockout: sleeping_hill
+    prompt: >-
+      green grass hills in the shape of a sleeping face in profile, short grass, dense dark forest on the left hill,
+      meadow in front, one tiny person, pale blue summer sky, sunlight, 35mm film photograph
+  - name: sky_pier
+    blockout: sky_pier
+    prompt: >-
+      a weathered wooden pier with railings rising out of the calm sea and curving up into an empty deep blue sky, one
+      tiny person on it, hard sunlight, minimal, 35mm film photograph
+  - name: turned_gates
+    blockout: turned_gates
+    prompt: >-
+      a row of gigantic weathered concrete rings standing on a grassy headland, footpath through them, pale sea behind,
+      one tiny person in a red coat, soft sunlight, 35mm film photograph
+  - name: rolled_meadow
+    blockout: rolled_meadow
+    prompt: >-
+      a giant roll of grass turf with dark soil layers lying at the edge of a green meadow, clear turquoise sea beside
+      it, one tiny person on the shore, blue sky, sunlight, 35mm film photograph
+  - name: sea_scroll
+    blockout: sea_scroll
+    prompt: >-
+      a colossal wall of ocean rising into the sky, deep blue sea with white surf lines, a small sailing boat, sandy
+      beach with one tiny person, clear sky, sunlight, 35mm film photograph

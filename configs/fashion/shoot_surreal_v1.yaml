@@ -1,0 +1,18 @@
+# Where the two directions meet: a house model photographed inside an Onyrix place (scene_ref).
+# Run:  python -m onyrix.fashion.shoot --config configs/fashion/shoot_surreal_v1.yaml
+
+output_root: outputs/fashion/shoot_surreal_v1
+comfy: {dir: ComfyUI, host: 127.0.0.1, port: 8188, extra_args: []}
+size: [832, 1216]
+cast_seeds: [1]
+pick: {noor: 1, ilse: 1, tae: 1}
+
+shots:
+  - {name: rings_coat, model: noor, preset: onyrix_surreal, seeds: [11], framing: full-length shot, angle: seen from a low angle,
+     scene_ref: outputs/render/colossal_v1/turned_gates/d0.6_s22.png,
+     outfit: "a sculptural floor-length crimson wool coat with exaggerated shoulders and flat black boots",
+     pose: "standing still on the path in front of the concrete rings, coat blown sideways by the wind"}
+  - {name: lawn_suit, model: tae, preset: onyrix_surreal, seeds: [11], framing: full-length shot, angle: facing the camera,
+     scene_ref: outputs/render/colossal_v1/echo_lawn/d0.75_s22.png,
+     outfit: "a loose pale grey double-breasted suit over bare skin, silver chain, white leather loafers",
+     pose: "sitting on the mown lawn with one knee up, looking straight at the camera"}

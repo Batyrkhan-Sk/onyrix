@@ -1,7 +1,7 @@
 """Render impossible scenes from rough collages: collage -> img2img (+ canny ControlNet) -> photo.
 
 Each job in the config builds a collage (see collage.py) or takes a ready image (`init:` path,
-e.g. a collage made by hand in any editor), then sweeps denoise strengths x seeds with the
+e.g. a collage made by hand in any editor), or ray-marches a 3D `blockout:` (scenes.py), then sweeps denoise strengths x seeds with the
 onyrix-photo LoRA. Lower denoise keeps the collage's layout; higher denoise lets the model
 re-photograph it more freely (and drift away from the impossible structure). The canny
 ControlNet holds the outlines so higher denoise stays usable.
@@ -67,6 +67,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("--config", required=True)
     ap.add_argument("--jobs", nargs="*", help="only these job names")
+    ap.add_argument("--rebuild", action="store_true", help="re-render blockouts that already exist")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     cfg = yaml.safe_load(Path(args.config).read_text(encoding="utf-8"))
@@ -86,6 +87,15 @@ def main() -> None:
     for j in jobs:
         out = root / j["name"]
         out.mkdir(parents=True, exist_ok=True)
+        if j.get("blockout"):                              # ray-marched geometry with its own exact depth map
+            from .blockout import render as render_blockout
+            from .scenes import SCENES
+            if not (out / "collage.png").exists() or args.rebuild:
+                log.info("rendering blockout %s", j["blockout"])
+                im = render_blockout(SCENES[j["blockout"]]())
+                im["color"].save(out / "collage.png")
+                im["depth"].convert("RGB").save(out / "depth.png")
+            continue
         if not j.get("init") and not j.get("collage"):     # plain txt2img job: `size: [w, h]`, no init image
             Image.new("RGB", tuple(j.get("size", [512, 768])), "gray").save(out / "collage.png")
             continue
@@ -106,7 +116,7 @@ def main() -> None:
                       root / "comfyui.log", c.get("extra_args")) as client:
         for j in jobs:
             out = root / j["name"]
-            t2i = not j.get("init") and not j.get("collage")
+            t2i = not j.get("init") and not j.get("collage") and not j.get("blockout")
             init_name = None if t2i else client.upload_image(out / "collage.png", f"onyrix_{j['name']}.png")
             mask_name = (client.upload_image(out / "mask.png", f"onyrix_{j['name']}_mask.png")
                          if j.get("redraw") else None)

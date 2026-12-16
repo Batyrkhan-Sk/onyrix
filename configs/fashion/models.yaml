@@ -1,0 +1,16 @@
+# House models: fictional adults, invented here, not based on or named after any real person.
+# `face` is used once, to cast the reference portrait; afterwards the reference images carry the identity.
+# (For a real person, use only photos of someone who has agreed to it.)
+
+noor:
+  face: >-
+    a 27-year-old woman with a long oval face, deep brown skin, high cheekbones, a slightly crooked nose, full
+    eyebrows, a small mole under the left eye, and closely cropped natural black hair
+ilse:
+  face: >-
+    a 31-year-old woman with a square jaw, pale freckled skin, light grey-green eyes, straight fair eyebrows, a small
+    gap between the front teeth, and chin-length dark copper hair with a blunt fringe
+tae:
+  face: >-
+    a 25-year-old East Asian man with a narrow face, sharp jaw, monolid eyes, a faint scar through the right eyebrow,
+    and shoulder-length black hair parted in the middle

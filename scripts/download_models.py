@@ -2,6 +2,7 @@
 
   python scripts/download_models.py            # all
   python scripts/download_models.py sd15 vae   # subset
+  python scripts/download_models.py klein klein_te klein_vae   # people / fashion branch (8.3 GB)
 
 SD1.5 is only published as a 4.27 GB fp32 single file; it is converted to fp16 (2.1 GB) and
 the fp32 file is deleted. All models: CreativeML OpenRAIL-M (SD1.5, Realistic Vision) / MIT (VAE).
@@ -47,6 +48,26 @@ MODELS = {
         "repo": "comfyanonymous/ControlNet-v1-1_fp16_safetensors",
         "file": "control_v11f1p_sd15_depth_fp16.safetensors",
         "dest": "models/controlnet/control_v11f1p_sd15_depth_fp16.safetensors",
+        "to_fp16": False,
+    },
+    # FLUX.2 klein 4B (Apache-2.0): people / fashion branch. 4 steps, accepts reference photos, so one
+    # face and one outfit can be carried from picture to picture without training
+    "klein": {
+        "repo": "black-forest-labs/FLUX.2-klein-4b-fp8",
+        "file": "flux-2-klein-4b-fp8.safetensors",
+        "dest": "models/diffusion_models/flux-2-klein-4b-fp8.safetensors",
+        "to_fp16": False,
+    },
+    "klein_te": {
+        "repo": "Comfy-Org/flux2-klein-4B",
+        "file": "split_files/text_encoders/qwen_3_4b_fp4_flux2.safetensors",
+        "dest": "models/text_encoders/qwen_3_4b_fp4_flux2.safetensors",
+        "to_fp16": False,
+    },
+    "klein_vae": {
+        "repo": "Comfy-Org/flux2-klein-4B",
+        "file": "split_files/vae/flux2-vae.safetensors",
+        "dest": "models/vae/flux2-vae.safetensors",
         "to_fp16": False,
     },
 }

@@ -1,0 +1,19 @@
+# First test shoot: does one face survive a change of clothes, light, angle and distance?
+# Run:  python -m onyrix.fashion.shoot --config configs/fashion/shoot_v1.yaml
+
+output_root: outputs/fashion/shoot_v1
+comfy: {dir: ComfyUI, host: 127.0.0.1, port: 8188, extra_args: []}
+size: [832, 1216]
+cast_seeds: [1, 2, 3]         # portraits to cast per model; `pick` chooses the one that becomes the reference
+pick: {noor: 1, ilse: 1, tae: 1}
+
+shots:
+  - {name: y2k_hall, model: ilse, preset: y2k_digicam, seeds: [11], framing: three-quarter shot, angle: seen from slightly above,
+     outfit: "a baby-blue velour zip jacket, low-rise bootcut jeans, a thin studded belt, tinted rimless sunglasses pushed up into the hair",
+     pose: "leaning back against a hotel corridor wall, laughing at someone beside the camera"}
+  - {name: luxury_court, model: ilse, preset: quiet_luxury, seeds: [11], framing: full-length shot, angle: seen from a low angle,
+     outfit: "a floor-length camel cashmere coat over an ivory silk shirt and wide wool trousers, plain leather gloves in one hand",
+     pose: "walking towards the camera mid-stride, coat moving, gaze past the camera"}
+  - {name: street_profile, model: ilse, preset: street_overcast, seeds: [11], framing: waist-up shot, angle: in full side profile,
+     outfit: "an oversized black nylon bomber jacket, grey hooded sweatshirt, large silver hoop earrings",
+     pose: "hands in pockets, waiting at a kerb"}

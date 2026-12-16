@@ -33,3 +33,6 @@ These were generated from text prompts, with no source photographs. The eye insc
 
 ## Training data
 The `onyrix-photo` LoRA was trained on about 1,200 CC and public-domain photographs from Openverse, Wikimedia Commons and NASA. Per-image source, author and licence records are kept in the local dataset registry.
+
+## Colossal places
+*Cavern lawn*, *Sleeping hill*, *Cliff rings* and *Sea wall* were generated from text prompts with FLUX.2 klein 4B (Black Forest Labs, Apache 2.0), with no source photographs.

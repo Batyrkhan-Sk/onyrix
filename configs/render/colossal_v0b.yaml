@@ -1,0 +1,26 @@
+# Colossal v0b: is training needed? The three ideas klein missed in colossal_v0, reworded as literal
+# descriptions of the shape (what touches what, where it ends) instead of as a simile. Prompt only.
+# Run:  python -m onyrix.inference.prompts --config configs/render/colossal_v0b.yaml --out outputs/render/colossal_v0b_klein --seeds 11 22 33
+
+comfy: {dir: ComfyUI, host: 127.0.0.1, port: 8188, extra_args: []}
+
+jobs:
+  - name: village_wave
+    prompt: >-
+      Surreal 35mm film photograph. The ground itself bends: a whitewashed village starts flat at the edge of a
+      wildflower meadow, then the land curls steeply upwards like a skateboard ramp until it is vertical, and the
+      streets and hundreds of small white houses keep going up it, high in the air, the topmost houses tipping over
+      and hanging above the meadow. The curled edge of the land stands out against a deep blue sky. One tiny adult
+      walks in the meadow. Hard sunlight, real photograph, fine grain.
+  - name: pier_sky
+    prompt: >-
+      Surreal 35mm film photograph. A long wooden pier with railings begins at the camera, runs out over the sea, then
+      bends upwards and climbs vertically into the sky like a ribbon, its planks getting narrower and narrower until it
+      ends high above the horizon near the top of the picture. Nothing holds it up. One tiny adult stands on the
+      rising part. Empty deep blue sky, calm sea, sunlight, real photograph, fine grain.
+  - name: ring_gates
+    prompt: >-
+      Surreal 35mm film photograph, looking straight through a row of twenty gigantic upright concrete rings standing
+      one behind another on a flat grassy field, each ring ten storeys tall, seen from inside the first ring, so that
+      the circles nest inside each other and shrink to a small bright hole of sky. A dirt path leads through the
+      middle of all the rings. One tiny adult stands far away on the path. Overcast light, real photograph, fine grain.

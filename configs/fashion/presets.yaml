@@ -1,0 +1,52 @@
+# Aesthetic presets: everything about the PICTURE, nothing about the person or the clothes.
+# A shoot picks one preset per series, so the set reads as one story. `grain` is added afterwards.
+
+editorial_daylight:
+  look: >-
+    Fashion editorial photograph, large soft window daylight from the left, pale plaster wall, restrained neutral
+    palette, medium format film, 80mm lens, fine detail in the fabric, quiet confident mood.
+  grain: 0.012
+studio_hard_flash:
+  look: >-
+    High-fashion studio photograph on a seamless light grey backdrop, one hard flash slightly above the camera, crisp
+    black shadow on the backdrop, strong contrast, glossy magazine print.
+  grain: 0.008
+y2k_digicam:
+  look: >-
+    Candid snapshot from 2002 taken with a cheap compact digital camera, direct on-camera flash, slightly blown
+    highlights, dark background falling off quickly, cool colour cast, mild sensor noise, early 2000s party mood.
+  grain: 0.02
+y2k_studio:
+  look: >-
+    Early 2000s pop magazine cover shoot, glossy ring light, icy blue and silver set with curved plastic panels,
+    wide-angle lens from a low angle, shiny highlights, futuristic turn-of-the-millennium styling.
+  grain: 0.006
+street_overcast:
+  look: >-
+    Streetwear photograph, overcast city afternoon, wet concrete and shuttered shopfronts, 35mm lens, natural colour,
+    documentary framing, slightly underexposed.
+  grain: 0.018
+street_night:
+  look: >-
+    Night street photograph lit by shop signs and one small flash, long-lens compression, deep shadows, warm and green
+    mixed light, 800 speed film with halation around the lamps.
+  grain: 0.025
+quiet_luxury:
+  look: >-
+    Luxury house campaign photograph, late golden sun raking across a limestone courtyard, long soft shadows, sand and
+    ivory palette, 85mm lens, calm and expensive, precise tailoring detail.
+  grain: 0.01
+casual_film:
+  look: >-
+    Relaxed 35mm film photograph, kitchen morning light, faded warm colour, shallow focus, unposed in-between moment.
+  grain: 0.022
+bw_portrait:
+  look: >-
+    Black and white portrait on grainy 400 speed film, single soft source, dark plain background, full tonal range,
+    sharp eyes, honest skin.
+  grain: 0.028
+onyrix_surreal:
+  look: >-
+    Fashion editorial photograph on location in a vast, empty, impossible landscape, fog and overcast light, muted
+    colours, the person small but precise in the frame, medium format film.
+  grain: 0.015

@@ -1,0 +1,48 @@
+# Colossal v0 — baseline for reference batch 4 (colossal carved architecture, sculpted land, curling
+# worlds, tiny figure, clear daylight). Text prompt only, to see what the model cannot do by itself.
+# Run:  python -m onyrix.inference.render --config configs/render/colossal_v0.yaml
+
+output_root: outputs/render/colossal_v0
+
+comfy: {dir: ComfyUI, host: 127.0.0.1, port: 8188, extra_args: []}
+
+defaults:
+  ckpt: realisticVision_v51_fp16_noema.safetensors
+  vae: vae-ft-mse-840000-ema-pruned.safetensors
+  prefix: "onyrix photo, "
+  loras: [{name: onyrix_photo_v1/onyrix_photo_v1-000004.safetensors, strength_model: 0.6, strength_clip: 0.6}]
+  steps: 28
+  cfg: 6.5
+  sampler: dpmpp_2m
+  scheduler: karras
+  denoise: [1.0]
+  seeds: [11, 22, 33]
+  negative: >-
+    illustration, painting, drawing, 3d render, cgi, cartoon, anime, digital art, plastic, waxy, glossy,
+    bloom, lowres, blurry, jpeg artifacts, watermark, text, logo, frame, border, deformed, crowd
+
+jobs:
+  - name: village_wave
+    prompt: >-
+      a whitewashed hillside village curving upwards into the sky like a breaking wave, hundreds of small white
+      houses, green wildflower meadow in front, one tiny person walking, deep blue sky, sunlight, 35mm film photograph
+  - name: sea_wall_organ
+    prompt: >-
+      a colossal white limestone wall of carved buttresses standing in the sea behind a beach, as tall as a mountain,
+      one tiny person on the sand, deep blue sky, hard sunlight, 35mm film photograph
+  - name: lawn_rings
+    prompt: >-
+      a huge lawn mown into concentric rings inside a gigantic carved limestone cavern open to the sky, trees,
+      one tiny person standing in the centre, sunlight, 35mm film photograph
+  - name: sleeping_hill
+    prompt: >-
+      a green hill shaped like a giant sleeping human face lying on its back, covered in short grass,
+      one tiny person walking, blue sky with clouds, sunlight, 35mm film photograph
+  - name: pier_sky
+    prompt: >-
+      a long wooden pier leaving the sea and curving up into an empty deep blue sky, one tiny person walking on it,
+      sunlight, minimal, 35mm film photograph
+  - name: ring_gates
+    prompt: >-
+      a long row of gigantic round concrete gates receding on a grassy hill, nested circles, one tiny person at the
+      end, pale sea behind, overcast light, 35mm film photograph

@@ -137,3 +137,60 @@ def txt2img(spec: Txt2ImgSpec) -> dict:
             "resize_source": False, "mask": ["keep", 0]}}
         wf["save"]["inputs"]["images"] = ["composite", 0]
     return wf
+
+
+@dataclass
+class KleinSpec:
+    """FLUX.2 klein 4B (4-step, Apache-2.0). `refs` are uploaded image names: the model sees them as
+    "image 1", "image 2", ... and can carry a face, an outfit or a whole scene over from them."""
+    prompt: str
+    seed: int
+    width: int = 832                # multiples of 16
+    height: int = 1216
+    steps: int = 4
+    refs: list[str] = field(default_factory=list)
+    ref_megapixels: float = 0.6     # each reference costs attention tokens: smaller = faster, less memory
+    unet: str = "flux-2-klein-4b-fp8.safetensors"
+    text_encoder: str = "qwen_3_4b_fp4_flux2.safetensors"
+    vae: str = "flux2-vae.safetensors"
+    filename_prefix: str = "klein"
+
+
+def klein(spec: KleinSpec) -> dict:
+    """API-format workflow: text (+ reference latents) -> 4 Euler steps without CFG -> tiled decode."""
+    wf: dict[str, dict] = {
+        "unet": {"class_type": "UNETLoader", "inputs": {"unet_name": spec.unet, "weight_dtype": "default"}},
+        "clip": {"class_type": "CLIPLoader", "inputs": {"clip_name": spec.text_encoder, "type": "flux2"}},
+        "vae": {"class_type": "VAELoader", "inputs": {"vae_name": spec.vae}},
+        "pos": {"class_type": "CLIPTextEncode", "inputs": {"text": spec.prompt, "clip": ["clip", 0]}},
+        "neg": {"class_type": "ConditioningZeroOut", "inputs": {"conditioning": ["pos", 0]}},
+    }
+    pos, neg = ["pos", 0], ["neg", 0]
+    for i, name in enumerate(spec.refs):
+        wf[f"ref{i}"] = {"class_type": "LoadImage", "inputs": {"image": name}}
+        wf[f"ref_s{i}"] = {"class_type": "ImageScaleToTotalPixels", "inputs": {
+            "image": [f"ref{i}", 0], "upscale_method": "lanczos", "megapixels": spec.ref_megapixels,
+            "resolution_steps": 16}}
+        wf[f"ref_l{i}"] = {"class_type": "VAEEncode", "inputs": {"pixels": [f"ref_s{i}", 0], "vae": ["vae", 0]}}
+        wf[f"ref_p{i}"] = {"class_type": "ReferenceLatent", "inputs": {"conditioning": pos, "latent": [f"ref_l{i}", 0]}}
+        wf[f"ref_n{i}"] = {"class_type": "ReferenceLatent", "inputs": {"conditioning": neg, "latent": [f"ref_l{i}", 0]}}
+        pos, neg = [f"ref_p{i}", 0], [f"ref_n{i}", 0]
+    wf.update({
+        "latent": {"class_type": "EmptyFlux2LatentImage",
+                   "inputs": {"width": spec.width, "height": spec.height, "batch_size": 1}},
+        "noise": {"class_type": "RandomNoise", "inputs": {"noise_seed": spec.seed}},
+        "euler": {"class_type": "KSamplerSelect", "inputs": {"sampler_name": "euler"}},
+        "sigmas": {"class_type": "Flux2Scheduler",
+                   "inputs": {"steps": spec.steps, "width": spec.width, "height": spec.height}},
+        "guider": {"class_type": "CFGGuider",
+                   "inputs": {"model": ["unet", 0], "positive": pos, "negative": neg, "cfg": 1.0}},
+        "sample": {"class_type": "SamplerCustomAdvanced", "inputs": {
+            "noise": ["noise", 0], "guider": ["guider", 0], "sampler": ["euler", 0],
+            "sigmas": ["sigmas", 0], "latent_image": ["latent", 0]}},
+        "decode": {"class_type": "VAEDecodeTiled", "inputs": {
+            "samples": ["sample", 0], "vae": ["vae", 0], "tile_size": 512, "overlap": 64,
+            "temporal_size": 64, "temporal_overlap": 8}},
+        "save": {"class_type": "SaveImage",
+                 "inputs": {"filename_prefix": spec.filename_prefix, "images": ["decode", 0]}},
+    })
+    return wf
