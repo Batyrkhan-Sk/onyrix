@@ -141,7 +141,7 @@ dialog .x{position:absolute;top:12px;right:max(16px,3vw)}
   <section data-view="works">
     <div class="top">
       <h1>Works</h1>
-      <p class="lede">Twenty-four places that shouldn’t be here. <span class="hov">Hover</span><span class="tap">Tap</span> to find out what’s wrong.</p>
+      <p class="lede">Eighteen places that shouldn’t be here. <span class="hov">Hover</span><span class="tap">Tap</span> to find out what’s wrong.</p>
     </div>
     <div class="works" id="grid"></div>
   </section>
@@ -170,25 +170,19 @@ dialog .x{position:absolute;top:12px;right:max(16px,3vw)}
 <script>
 {
   const W = [
-    { f: 'sunk_head', w: 896, h: 1120, t: 'Deep sleeper', c: 'He asked for five more minutes.', a: 'A colossal stone head with closed eyes sunk among round grassy mounds by the sea, a person in black in front' },
     { f: 'cloud_bath', w: 896, h: 1120, t: 'Cloud bath', c: 'Forecast: overcast, with bubbles.', a: 'A yellow bathtub overflowing with white cloud in a coral-tiled room with a round window onto blue sky' },
-    { f: 'tortoise', w: 896, h: 1120, t: 'Commuter', c: 'It set off in the last ice age and is making good time.', a: 'A colossal moss-covered tortoise asleep on a misty moor, a person in a grey coat standing before it' },
+    { f: 'washers', w: 896, h: 1120, t: 'Cold wash', c: 'One ocean per load.', a: 'Three mint-green washing machines on a lawn, a sea horizon behind each round door' },
+    { f: 'parasol', w: 896, h: 1120, t: 'Best spot on the beach', c: 'The beach is somewhere else.', a: 'A yellow and white parasol and a folding chair standing on the surface of turquoise water' },
     { f: 'hurricane_eye', w: 1200, h: 800, t: 'Hurricane eye', c: 'A colossal ring of cloud around a soft, sunlit meadow, built from three real photographs.', a: 'A ring of towering cloud encircling a calm green meadow under blue sky' },
     { f: 'tilted_lighthouse', w: 800, h: 1200, t: 'Tilted lighthouse', c: 'A lighthouse leans into a rolling storm.', a: 'A striped lighthouse tilted steeply into a dark, stormy sea under a low roll cloud' },
-    { f: 'parasol', w: 896, h: 1120, t: 'Best spot on the beach', c: 'The beach is somewhere else.', a: 'A yellow and white parasol and a folding chair standing on the surface of turquoise water' },
-    { f: 'stone_lips', w: 896, h: 1120, t: 'No comment', c: 'The cliff has been asked many times.', a: 'A sea cliff of dark rock with a giant pair of closed lips carved in it, a woman in white looking up' },
-    { f: 'washers', w: 896, h: 1120, t: 'Cold wash', c: 'One ocean per load.', a: 'Three mint-green washing machines on a lawn, a sea horizon behind each round door' },
     { f: 'village_wave', w: 832, h: 1216, t: 'Rising prices', c: 'The higher houses have the view, and no one can get to them.', a: 'A village of white houses on a slope that curls up and over into the sky' },
-    { f: 'whale', w: 896, h: 1120, t: 'Wrong turn', c: 'It is resting. Nobody wants to be the one to mention the sea.', a: 'A colossal whale lying in a field of pink flowers, a person in a raincoat with an umbrella' },
-    { f: 'cavern_lawn', w: 832, h: 1216, t: 'Cavern lawn', c: 'Somebody mows this. Nobody knows who.', a: 'A ringed lawn inside a carved cavern open to the sky, one person in the centre' },
     { f: 'escalator', w: 896, h: 1120, t: 'Level two', c: 'Please hold the handrail.', a: 'An escalator rising from a lawn and ending in mid-air under a blue sky, a potted palm beside it' },
+    { f: 'cavern_lawn', w: 832, h: 1216, t: 'Cavern lawn', c: 'Somebody mows this. Nobody knows who.', a: 'A ringed lawn inside a carved cavern open to the sky, one person in the centre' },
+    { f: 'hedge_van', w: 896, h: 1120, t: 'Second car', c: 'Runs on water.', a: 'A small cream car parked in front of a van clipped out of hedge on a green hill' },
     { f: 'ocean_boat', w: 1200, h: 800, t: 'Ocean overhead', c: 'The sea hangs above the fields, and a fishing boat drifts in it.', a: 'An ocean hanging in the sky above fields, with a small boat drifting in it' },
     { f: 'hanging_forest', w: 800, h: 1200, t: 'Hanging forest', c: 'A forest grows upside down above a ruined abbey.', a: 'A forest hanging upside down in the sky above a ruined abbey' },
     { f: 'sky_pier', w: 832, h: 1216, t: 'Long walk', c: 'The pier ran out of sea and kept going.', a: 'A wooden pier that leaves the sea and climbs into the sky, one person at the very top' },
-    { f: 'sleepers', w: 896, h: 1120, t: 'Sunday', c: 'Five heads, no alarm.', a: 'Five colossal stone heads lying face up in a row on a terraced green hill, a person in white walking below' },
-    { f: 'hedge_van', w: 896, h: 1120, t: 'Second car', c: 'Runs on water.', a: 'A small cream car parked in front of a van clipped out of hedge on a green hill' },
     { f: 'cloud_walls', w: 800, h: 1200, t: 'Cloud walls', c: 'Two pillars of cloud stand on the meadow.', a: 'Two towering walls of cloud standing on a green meadow' },
-    { f: 'ring_road', w: 832, h: 1216, t: 'Ring road', c: 'No exits for the next twenty gates.', a: 'A track running through a long row of giant concrete rings towards a circle of white light' },
     { f: 'sea_wall', w: 832, h: 1216, t: 'Sea wall', c: 'It is holding back the mountain.', a: 'A colossal white wall of buttresses rising from the sea beyond a beach with one tiny figure' },
     { f: 'cathedral_in_fog', w: 512, h: 768, t: 'Cathedral in the fog', c: 'Dreamed from a text prompt alone, no collage.', a: 'A gothic cathedral spire among pines, fading into fog' },
     { f: 'ship_in_fog', w: 512, h: 768, t: 'Wreck in the fog', c: 'Dreamed from a text prompt alone, no collage.', a: 'The bow of a wreck looming out of thick fog on a wet beach' },
@@ -220,11 +214,11 @@ dialog .x{position:absolute;top:12px;right:max(16px,3vw)}
 
   // Home: five columns drifting vertically, alternate ones against the others.
   const cols = [
-    { d: 96, n: ['sunk_head', 'hurricane_eye', 'washers', 'tilted_lighthouse', 'sky_pier'] },
-    { d: 110, n: ['cloud_bath', 'village_wave', 'ocean_boat', 'whale', 'tower_in_sea'] },
-    { d: 102, n: ['tortoise', 'parasol', 'cloud_walls', 'ring_road', 'stone_lips'] },
-    { d: 116, n: ['escalator', 'hanging_forest', 'sleepers', 'cavern_lawn', 'ship_in_fog'] },
-    { d: 106, n: ['hedge_van', 'cathedral_in_fog', 'sea_wall', 'hurricane_eye', 'spiral_stair'] }
+    { d: 82, n: ['cloud_bath', 'hurricane_eye', 'tower_in_sea', 'sky_pier'] },
+    { d: 98, n: ['village_wave', 'ocean_boat', 'washers', 'spiral_stair'] },
+    { d: 88, n: ['parasol', 'cloud_walls', 'cavern_lawn', 'cathedral_in_fog'] },
+    { d: 104, n: ['escalator', 'hanging_forest', 'sea_wall', 'ship_in_fog'] },
+    { d: 92, n: ['hedge_van', 'tilted_lighthouse', 'cloud_bath', 'ocean_boat'] }
   ];
   const mq = document.getElementById('mq');
   mq.setAttribute('aria-hidden', 'true');

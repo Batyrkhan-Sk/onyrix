@@ -35,4 +35,4 @@ These were generated from text prompts, with no source photographs. The eye insc
 The `onyrix-photo` LoRA was trained on about 1,200 CC and public-domain photographs from Openverse, Wikimedia Commons and NASA. Per-image source, author and licence records are kept in the local dataset registry.
 
 ## Made from a text prompt
-These pictures were generated from text prompts with FLUX.2 klein 4B (Black Forest Labs, Apache 2.0), with no source photographs. On the README: *Cavern lawn*, *Sleeping hill*, *Cliff rings* and *Sea wall*. On the website: *Deep sleeper*, *Cloud bath*, *Commuter*, *Best spot on the beach*, *No comment*, *Cold wash*, *Rising prices*, *Wrong turn*, *Cavern lawn*, *Level two*, *Long walk*, *Sunday*, *Second car*, *Ring road*, *Sea wall*.
+These pictures were generated from text prompts with FLUX.2 klein 4B (Black Forest Labs, Apache 2.0), with no source photographs. On the README: *Cavern lawn*, *Sleeping hill*, *Cliff rings* and *Sea wall*. On the website: *Cloud bath*, *Best spot on the beach*, *Cold wash*, *Rising prices*, *Cavern lawn*, *Level two*, *Long walk*, *Second car*, *Sea wall*.
