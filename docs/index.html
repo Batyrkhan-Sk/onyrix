@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Onyrix</title>
-<meta name="claude:search" content="A two-page gallery website for Onyrix, surreal photographs of impossible places made to look like analog film: a lighthouse leaning into a storm, an ocean hanging in the sky, walls of cloud on a meadow, towers and ships in fog. The home page is a wall of photo columns drifting up and down; the works page is a quiet masonry grid where each picture's title and story appear only on hover; Warm yellow ground, serif titles, film grain.">
+<meta name="claude:search" content="A two-page gallery website for Onyrix, surreal photographs of impossible places made to look like analog film: a lighthouse leaning into a storm, an ocean hanging in the sky, walls of cloud on a meadow, a moon rising in a flooded corridor, a field with a zip. The home page is a wall of photo columns drifting up and down; the works page is a quiet masonry grid where each picture's title and story appear only on hover; Warm yellow ground, serif titles, film grain.">
 <meta name="description" content="Photographs of places that cannot exist: surreal scenes made on a laptop to look like analog film.">
 <meta property="og:title" content="Onyrix: photographs of places that cannot exist">
 <meta property="og:description" content="Surreal scenes made on a laptop to look like analog film.">
@@ -141,7 +141,7 @@ dialog .x{position:absolute;top:12px;right:max(16px,3vw)}
   <section data-view="works">
     <div class="top">
       <h1>Works</h1>
-      <p class="lede">Fifteen places that shouldn’t be here. <span class="hov">Hover</span><span class="tap">Tap</span> to find out what’s wrong.</p>
+      <p class="lede">Twenty-one places that shouldn’t be here. <span class="hov">Hover</span><span class="tap">Tap</span> to find out what’s wrong.</p>
     </div>
     <div class="works" id="grid"></div>
   </section>
@@ -170,21 +170,27 @@ dialog .x{position:absolute;top:12px;right:max(16px,3vw)}
 <script>
 {
   const W = [
+    { f: 'moon_corridor', w: 1088, h: 1440, t: 'Room service', c: 'You asked for a room with a moon view.', a: 'A glowing full moon half sunk in dark green water at the end of a flooded pink-tiled corridor with mint doors' },
+    { f: 'ice_window', w: 1088, h: 1440, t: 'Next year, sample', c: 'Please do not touch. It has not started yet.', a: 'A block of clear ice standing beside a square hole in a frozen lake, with a red sun over open sea inside it' },
+    { f: 'moored_houses', w: 1088, h: 1440, t: 'Quiet neighbourhood', c: 'Some of them drift.', a: 'A pink and a mint wooden house sitting tilted in still water, roped to lit street lamps under a pink sky' },
+    { f: 'sea_well', w: 1088, h: 1440, t: 'Service entrance', c: 'The sea is closed on Mondays.', a: 'A round stone ramp winding down a hole in the open sea as water pours in, with one person in a red coat on the causeway' },
+    { f: 'sky_buttons', w: 1088, h: 1440, t: 'Night, buttoned', c: 'One corner came loose.', a: 'A dark blue night sky made of cloth with four pearl buttons along its edge, one corner folded back over a pale dawn' },
     { f: 'cloud_bath', w: 896, h: 1120, t: 'Cloud bath', c: 'Forecast: overcast, with bubbles.', a: 'A yellow bathtub overflowing with white cloud in a coral-tiled room with a round window onto blue sky' },
-    { f: 'escalator', w: 896, h: 1120, t: 'Level two', c: 'Please hold the handrail.', a: 'An escalator rising from a lawn and ending in mid-air under a blue sky, a potted palm beside it' },
-    { f: 'village_wave', w: 832, h: 1216, t: 'Rising prices', c: 'The higher houses have the view, and no one can get to them.', a: 'A village of white houses on a slope that curls up and over into the sky' },
     { f: 'hurricane_eye', w: 1200, h: 800, t: 'Hurricane eye', c: 'A colossal ring of cloud around a soft, sunlit meadow, built from three real photographs.', a: 'A ring of towering cloud encircling a calm green meadow under blue sky' },
-    { f: 'tilted_lighthouse', w: 800, h: 1200, t: 'Tilted lighthouse', c: 'A lighthouse leans into a rolling storm.', a: 'A striped lighthouse tilted steeply into a dark, stormy sea under a low roll cloud' },
-    { f: 'cavern_lawn', w: 832, h: 1216, t: 'Cavern lawn', c: 'Somebody mows this. Nobody knows who.', a: 'A ringed lawn inside a carved cavern open to the sky, one person in the centre' },
+    { f: 'village_wave', w: 832, h: 1216, t: 'Rising prices', c: 'The higher houses have the view, and no one can get to them.', a: 'A village of white houses on a slope that curls up and over into the sky' },
+    { f: 'curtain_sea', w: 1088, h: 1440, t: 'Intermission', c: 'The night starts in ten minutes.', a: 'A man in a suit on a sunlit beach looking up at huge red curtains above the sea, parted on a starry night sky' },
+    { f: 'zip_field', w: 1088, h: 1440, t: 'Field, half open', c: 'It was getting warm.', a: 'A giant brass zip running through a wheat field, open at the near end to show blue sky and white clouds underneath' },
+    { f: 'deadvlei_roses', w: 1088, h: 1440, t: 'Apology', c: 'It came a thousand years late.', a: 'A dead black tree on a round patch of cracked earth, surrounded by a field of red roses, with a bright hole in the clouds above' },
+    { f: 'snow_carpet', w: 1088, h: 1440, t: 'Delivery', c: 'Where would you like the winter?', a: 'A thick roll of snow being unrolled like a carpet over a bare brown field' },
     { f: 'ocean_boat', w: 1200, h: 800, t: 'Ocean overhead', c: 'The sea hangs above the fields, and a fishing boat drifts in it.', a: 'An ocean hanging in the sky above fields, with a small boat drifting in it' },
-    { f: 'hanging_forest', w: 800, h: 1200, t: 'Hanging forest', c: 'A forest grows upside down above a ruined abbey.', a: 'A forest hanging upside down in the sky above a ruined abbey' },
     { f: 'sky_pier', w: 832, h: 1216, t: 'Long walk', c: 'The pier ran out of sea and kept going.', a: 'A wooden pier that leaves the sea and climbs into the sky, one person at the very top' },
-    { f: 'cloud_walls', w: 800, h: 1200, t: 'Cloud walls', c: 'Two pillars of cloud stand on the meadow.', a: 'Two towering walls of cloud standing on a green meadow' },
+    { f: 'aurora_tear', w: 1088, h: 1440, t: 'Leak', c: 'Tomorrow is coming in early.', a: 'A ragged tear in a night sky with northern lights, showing bright golden clouds behind it and reflected in a dark lake' },
+    { f: 'cavern_lawn', w: 832, h: 1216, t: 'Cavern lawn', c: 'Somebody mows this. Nobody knows who.', a: 'A ringed lawn inside a carved cavern open to the sky, one person in the centre' },
+    { f: 'escalator', w: 896, h: 1120, t: 'Level two', c: 'Please hold the handrail.', a: 'An escalator rising from a lawn and ending in mid-air under a blue sky, a potted palm beside it' },
+    { f: 'tilted_lighthouse', w: 800, h: 1200, t: 'Tilted lighthouse', c: 'A lighthouse leans into a rolling storm.', a: 'A striped lighthouse tilted steeply into a dark, stormy sea under a low roll cloud' },
     { f: 'sea_wall', w: 832, h: 1216, t: 'Sea wall', c: 'It is holding back the mountain.', a: 'A colossal white wall of buttresses rising from the sea beyond a beach with one tiny figure' },
-    { f: 'cathedral_in_fog', w: 512, h: 768, t: 'Cathedral in the fog', c: 'Dreamed from a text prompt alone, no collage.', a: 'A gothic cathedral spire among pines, fading into fog' },
-    { f: 'ship_in_fog', w: 512, h: 768, t: 'Wreck in the fog', c: 'Dreamed from a text prompt alone, no collage.', a: 'The bow of a wreck looming out of thick fog on a wet beach' },
-    { f: 'tower_in_sea', w: 512, h: 768, t: 'Tower in the sea', c: 'Dreamed from a text prompt alone, no collage.', a: 'A lone tower rising out of open sea' },
-    { f: 'spiral_stair', w: 512, h: 768, t: 'Stair into the cloud', c: 'Dreamed from a text prompt alone, no collage.', a: 'A spiral staircase climbing up into cloud, in black and white' }
+    { f: 'hanging_forest', w: 800, h: 1200, t: 'Hanging forest', c: 'A forest grows upside down above a ruined abbey.', a: 'A forest hanging upside down in the sky above a ruined abbey' },
+    { f: 'cloud_walls', w: 800, h: 1200, t: 'Cloud walls', c: 'Two pillars of cloud stand on the meadow.', a: 'Two towering walls of cloud standing on a green meadow' }
   ];
   const by = Object.fromEntries(W.map((x, k) => [x.f, k]));
   const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
@@ -211,11 +217,11 @@ dialog .x{position:absolute;top:12px;right:max(16px,3vw)}
 
   // Home: five columns drifting vertically, alternate ones against the others.
   const cols = [
-    { d: 82, n: ['cloud_bath', 'hurricane_eye', 'tower_in_sea', 'sky_pier'] },
-    { d: 98, n: ['village_wave', 'ocean_boat', 'cathedral_in_fog', 'spiral_stair'] },
-    { d: 88, n: ['cavern_lawn', 'cloud_walls', 'ship_in_fog', 'tilted_lighthouse'] },
-    { d: 104, n: ['escalator', 'hanging_forest', 'cloud_bath', 'tower_in_sea'] },
-    { d: 92, n: ['tilted_lighthouse', 'sea_wall', 'hurricane_eye', 'cathedral_in_fog'] }
+    { d: 82, n: ['moon_corridor', 'hurricane_eye', 'snow_carpet', 'sky_pier'] },
+    { d: 98, n: ['moored_houses', 'curtain_sea', 'tilted_lighthouse', 'sea_wall'] },
+    { d: 88, n: ['ice_window', 'cloud_bath', 'aurora_tear', 'hanging_forest'] },
+    { d: 104, n: ['sea_well', 'zip_field', 'ocean_boat', 'cavern_lawn'] },
+    { d: 92, n: ['deadvlei_roses', 'sky_buttons', 'village_wave', 'escalator'] }
   ];
   const mq = document.getElementById('mq');
   mq.setAttribute('aria-hidden', 'true');
