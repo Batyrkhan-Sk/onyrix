@@ -11,7 +11,8 @@
 <meta property="og:image" content="https://batyrkhan-sk.github.io/onyrix/images/hurricane_eye.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap"></noscript>
 <style>
 :root{color-scheme:light;
   --bg:#f2d27a;
@@ -141,7 +142,7 @@ dialog .x{position:absolute;top:12px;right:max(16px,3vw)}
   <section data-view="works">
     <div class="top">
       <h1>Works</h1>
-      <p class="lede">Nineteen places that shouldn’t be here. <span class="hov">Hover</span><span class="tap">Tap</span> to find out what’s wrong.</p>
+      <p class="lede">Twenty-five places that shouldn’t be here. <span class="hov">Hover</span><span class="tap">Tap</span> to find out what’s wrong.</p>
     </div>
     <div class="works" id="grid"></div>
   </section>
@@ -171,19 +172,25 @@ dialog .x{position:absolute;top:12px;right:max(16px,3vw)}
 {
   const W = [
     { f: 'moon_corridor', w: 1088, h: 1440, t: 'Room service', c: 'You asked for a room with a moon view.', a: 'A glowing full moon half sunk in dark green water at the end of a flooded pink-tiled corridor with mint doors' },
+    { f: 'village_hill', w: 832, h: 1216, t: 'Sea view', c: 'None of the houses can see the sea. Every one of them was promised it.', a: 'A whitewashed village of hundreds of small white houses climbing a hillside above a green wildflower meadow, one tiny person walking, under a deep blue sky' },
     { f: 'ice_window', w: 1088, h: 1440, t: 'Next year, sample', c: 'Please do not touch. It has not started yet.', a: 'A block of clear ice standing beside a square hole in a frozen lake, with a red sun over open sea inside it' },
     { f: 'sea_well', w: 1088, h: 1440, t: 'Service entrance', c: 'The sea is closed on Mondays.', a: 'A round stone ramp winding down a hole in the open sea as water pours in, with one person in a red coat on the causeway' },
     { f: 'sky_buttons', w: 1088, h: 1440, t: 'Night, buttoned', c: 'One corner came loose.', a: 'The night sky with stars and a crescent moon, made of cloth and buttoned with four pearl buttons to a pale dawn sky above a snowy fir forest, its lowest corner folded back' },
+    { f: 'village_curl', w: 832, h: 1216, t: 'High season', c: 'The village was fully booked, so it went up.', a: 'A strip of hillside covered in white houses that bends up off the ground and curls into the blue sky like a wave, above a wildflower meadow' },
     { f: 'cloud_bath', w: 896, h: 1120, t: 'Cloud bath', c: 'Forecast: overcast, with bubbles.', a: 'A yellow bathtub overflowing with white cloud in a coral-tiled room with a round window onto blue sky' },
     { f: 'hurricane_eye', w: 1200, h: 800, t: 'Hurricane eye', c: 'A colossal ring of cloud around a soft, sunlit meadow, built from three real photographs.', a: 'A ring of towering cloud encircling a calm green meadow under blue sky' },
     { f: 'village_wave', w: 832, h: 1216, t: 'Rising prices', c: 'The higher houses have the view, and no one can get to them.', a: 'A village of white houses on a slope that curls up and over into the sky' },
+    { f: 'village_top', w: 832, h: 1216, t: 'Top floor', c: 'The view is extra.', a: 'A whitewashed village climbing a rocky hill, its white running on over the bare rock to one house at the summit, above a wildflower meadow' },
     { f: 'zip_field', w: 1088, h: 1440, t: 'Field, half open', c: 'It was getting warm.', a: 'A giant brass zip running through a wheat field, open at the near end to show blue sky and white clouds underneath' },
     { f: 'deadvlei_roses', w: 1088, h: 1440, t: 'Apology', c: 'It came a thousand years late.', a: 'A dead black tree on a round patch of cracked earth, surrounded by a field of red roses, with a bright hole in the clouds above' },
-    { f: 'snow_carpet', w: 1088, h: 1440, t: 'Delivery', c: 'Where would you like the winter?', a: 'A thick roll of snow being unrolled like a carpet over a bare brown field' },
+    { f: 'candle_lighthouses', w: 1088, h: 1440, t: 'Candles', c: 'Make a wish. The ships would rather you didn’t blow.', a: 'A row of white lighthouses along a frozen, ice-hung coast at dusk, each one burning at the top like a candle flame, beside a dark sea' },
     { f: 'ocean_boat', w: 1200, h: 800, t: 'Ocean overhead', c: 'The sea hangs above the fields, and a fishing boat drifts in it.', a: 'An ocean hanging in the sky above fields, with a small boat drifting in it' },
+    { f: 'village_stack', w: 832, h: 1216, t: 'Extension', c: 'Nobody said anything about building upwards.', a: 'White houses stacked into a leaning tower on top of a grassy hill, one person walking towards it across a meadow' },
     { f: 'sky_pier', w: 832, h: 1216, t: 'Long walk', c: 'The pier ran out of sea and kept going.', a: 'A wooden pier that leaves the sea and climbs into the sky, one person at the very top' },
     { f: 'aurora_tear', w: 1088, h: 1440, t: 'Leak', c: 'Tomorrow is coming in early.', a: 'A ragged tear in a night sky with northern lights, showing bright golden clouds behind it and reflected in a dark lake' },
     { f: 'cavern_lawn', w: 832, h: 1216, t: 'Cavern lawn', c: 'Somebody mows this. Nobody knows who.', a: 'A ringed lawn inside a carved cavern open to the sky, one person in the centre' },
+    { f: 'village_white', w: 832, h: 1216, t: 'Whitewash', c: 'The hill was asked to match the houses.', a: 'A round hill painted white to the top like the village of small white houses on its side, above a green meadow with one person walking' },
+    { f: 'snow_carpet', w: 1088, h: 1440, t: 'Delivery', c: 'Where would you like the winter?', a: 'A thick roll of snow being unrolled like a carpet over a bare brown field' },
     { f: 'escalator', w: 896, h: 1120, t: 'Level two', c: 'Please hold the handrail.', a: 'An escalator rising from a lawn and ending in mid-air under a blue sky, a potted palm beside it' },
     { f: 'tilted_lighthouse', w: 800, h: 1200, t: 'Tilted lighthouse', c: 'A lighthouse leans into a rolling storm.', a: 'A striped lighthouse tilted steeply into a dark, stormy sea under a low roll cloud' },
     { f: 'sea_wall', w: 832, h: 1216, t: 'Sea wall', c: 'It is holding back the mountain.', a: 'A colossal white wall of buttresses rising from the sea beyond a beach with one tiny figure' },
@@ -202,10 +209,15 @@ dialog .x{position:absolute;top:12px;right:max(16px,3vw)}
     ).join(' ') + '</b>';
   };
 
-  const photo = (k, lazy, quiet) => {
+  // Shown as WebP: images/thumb (560 px wide) for small tiles, images/w (full size) for big ones and the viewer.
+  // The link keeps the full JPEG. vw = the share of the window the tile takes, so the browser picks the size.
+  const full = f => `images/w/${f}.webp`;
+  const photo = (k, lazy, quiet, vw) => {
     const x = W[k];
+    const src = quiet ? `src="images/thumb/${x.f}.webp"`
+      : `src="${full(x.f)}" srcset="images/thumb/${x.f}.webp 560w, ${full(x.f)} ${x.w}w" sizes="(max-width:600px) 100vw, ${vw}vw"`;
     return `<a class="ph" href="images/${x.f}.jpg" data-k="${k}" style="--r:${(x.w / x.h).toFixed(4)}"${quiet ? ' tabindex="-1"' : ''}>` +
-      `<img src="images/${quiet ? 'thumb/' : ''}${x.f}.jpg" width="${x.w}" height="${x.h}" alt="${quiet ? '' : esc(x.a)}"${lazy ? ' loading="lazy"' : ''} decoding="async">` +
+      `<img ${src} width="${x.w}" height="${x.h}" alt="${quiet ? '' : esc(x.a)}"${lazy ? ' loading="lazy"' : ''} decoding="async">` +
       `<span class="info" aria-hidden="true" style="--n:${x.t.length}">${letters(x.t)}<hr><span class="c">${esc(x.c)}</span></span></a>`;
   };
 
@@ -214,23 +226,25 @@ dialog .x{position:absolute;top:12px;right:max(16px,3vw)}
   for (let i = 1; i <= W.length % 3; i++) sizes[sizes.length - i] += 1;
   let k0 = 0;
   document.getElementById('grid').innerHTML = sizes.map(n => {
-    const row = Array.from({ length: n }, (_, c) => photo(k0 + c, true, false)).join('');
+    const ks = Array.from({ length: n }, (_, c) => k0 + c);
+    const sum = ks.reduce((a, k) => a + W[k].w / W[k].h, 0);
+    const row = ks.map(k => photo(k, true, false, Math.ceil(90 * W[k].w / W[k].h / sum))).join('');
     k0 += n;
     return `<div class="row">${row}</div>`;
   }).join('');
 
   // Home: five columns drifting vertically, alternate ones against the others.
   const cols = [
-    { d: 82, n: ['moon_corridor', 'hurricane_eye', 'snow_carpet', 'sky_pier'] },
-    { d: 98, n: ['tilted_lighthouse', 'cloud_walls', 'sea_wall'] },
-    { d: 88, n: ['ice_window', 'cloud_bath', 'aurora_tear', 'hanging_forest'] },
-    { d: 104, n: ['sea_well', 'zip_field', 'ocean_boat', 'cavern_lawn'] },
-    { d: 92, n: ['deadvlei_roses', 'sky_buttons', 'village_wave', 'escalator'] }
+    { d: 102, n: ['moon_corridor', 'hurricane_eye', 'village_hill', 'snow_carpet', 'sky_pier'] },
+    { d: 163, n: ['tilted_lighthouse', 'village_stack', 'cloud_walls', 'candle_lighthouses', 'sea_wall'] },
+    { d: 110, n: ['ice_window', 'village_top', 'cloud_bath', 'aurora_tear', 'hanging_forest'] },
+    { d: 130, n: ['sea_well', 'zip_field', 'village_curl', 'ocean_boat', 'cavern_lawn'] },
+    { d: 115, n: ['deadvlei_roses', 'village_white', 'sky_buttons', 'village_wave', 'escalator'] }
   ];
   const mq = document.getElementById('mq');
   mq.setAttribute('aria-hidden', 'true');
   mq.innerHTML = cols.map(c => {
-    const set = c.n.map(f => photo(by[f], false, true)).join('');
+    const set = c.n.map(f => photo(by[f], true, true)).join('');  // lazy: not fetched while the works page is open
     return `<div class="col"><div class="track" style="--d:${c.d}s">${set}${set}</div></div>`;
   }).join('');
 
@@ -275,7 +289,8 @@ dialog .x{position:absolute;top:12px;right:max(16px,3vw)}
   const show = k => {
     i = (k + W.length) % W.length;
     const x = W[i];
-    img.src = 'images/' + x.f + '.jpg';
+    img.src = full(x.f);
+    for (const d of [1, -1]) new Image().src = full(W[(i + d + W.length) % W.length].f);
     img.alt = x.a;
     const b = document.createElement('b');
     b.textContent = x.t;
