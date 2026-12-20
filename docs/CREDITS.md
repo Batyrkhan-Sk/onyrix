@@ -35,11 +35,10 @@ These were generated from text prompts, with no source photographs. The eye insc
 The `onyrix-photo` LoRA was trained on about 1,200 CC and public-domain photographs from Openverse, Wikimedia Commons and NASA. Per-image source, author and licence records are kept in the local dataset registry.
 
 ## Made from a text prompt
-These pictures were generated from text prompts with FLUX.2 klein 4B (Black Forest Labs, Apache 2.0), with no source photographs; some of them over 3D sketches made for this project. On the README: *Cavern lawn*, *Sleeping hill*, *Cliff rings* and *Sea wall*. On the website: *Cloud bath*, *Rising prices*, *Cavern lawn*, *Level two*, *Long walk*, *Sea wall*, *Room service*, *Service entrance*, *Night, buttoned*, *Intermission*, *Field, half open*, *Delivery*.
+These pictures were generated from text prompts with FLUX.2 klein 4B (Black Forest Labs, Apache 2.0), with no source photographs; some of them over 3D sketches made for this project. On the README: *Cavern lawn*, *Sleeping hill*, *Cliff rings* and *Sea wall*. On the website: *Cloud bath*, *Rising prices*, *Cavern lawn*, *Level two*, *Long walk*, *Sea wall*, *Room service*, *Service entrance*, *Night, buttoned*, *Field, half open*, *Delivery*.
 
 ## Made from real photographs
 These pictures start from a public-domain photograph, or borrow only its light, and were re-made with FLUX.2 klein 4B.
 - *Apology*: "[Deadvlei Hiking Trail, Namibia](https://www.rawpixel.com/image/3297244/free-photo-image-desert-cc0-creative-commons)" creator not named: CC0 1.0
 - *Leak*: "[PIXNIO-1094468-aurora borealis](https://commons.wikimedia.org/wiki/File:PIXNIO-1094468-aurora_borealis.jpg)" by Yuliya: CC0 1.0
 - *Next year, sample*, light only: "[Wonders in the Antarctic Sea and Sky](https://images.nasa.gov/details/GSFC_20171208_Archive_e001294)" by NASA (GSFC): public domain (NASA)
-- *Quiet neighbourhood*, light only: "[Saranac Lake - New York - Adirondack Park UNESCO](https://www.flickr.com/photos/7156765@N05/51688524218)" by Onasill - Bill Badzo - OFF- VACATION: public domain (PDM 1.0)

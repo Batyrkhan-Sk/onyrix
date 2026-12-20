@@ -141,7 +141,7 @@ dialog .x{position:absolute;top:12px;right:max(16px,3vw)}
   <section data-view="works">
     <div class="top">
       <h1>Works</h1>
-      <p class="lede">Twenty-one places that shouldn’t be here. <span class="hov">Hover</span><span class="tap">Tap</span> to find out what’s wrong.</p>
+      <p class="lede">Nineteen places that shouldn’t be here. <span class="hov">Hover</span><span class="tap">Tap</span> to find out what’s wrong.</p>
     </div>
     <div class="works" id="grid"></div>
   </section>
@@ -172,13 +172,11 @@ dialog .x{position:absolute;top:12px;right:max(16px,3vw)}
   const W = [
     { f: 'moon_corridor', w: 1088, h: 1440, t: 'Room service', c: 'You asked for a room with a moon view.', a: 'A glowing full moon half sunk in dark green water at the end of a flooded pink-tiled corridor with mint doors' },
     { f: 'ice_window', w: 1088, h: 1440, t: 'Next year, sample', c: 'Please do not touch. It has not started yet.', a: 'A block of clear ice standing beside a square hole in a frozen lake, with a red sun over open sea inside it' },
-    { f: 'moored_houses', w: 1088, h: 1440, t: 'Quiet neighbourhood', c: 'Some of them drift.', a: 'A pink and a mint wooden house sitting tilted in still water, roped to lit street lamps under a pink sky' },
     { f: 'sea_well', w: 1088, h: 1440, t: 'Service entrance', c: 'The sea is closed on Mondays.', a: 'A round stone ramp winding down a hole in the open sea as water pours in, with one person in a red coat on the causeway' },
     { f: 'sky_buttons', w: 1088, h: 1440, t: 'Night, buttoned', c: 'One corner came loose.', a: 'The night sky with stars and a crescent moon, made of cloth and buttoned with four pearl buttons to a pale dawn sky above a snowy fir forest, its lowest corner folded back' },
     { f: 'cloud_bath', w: 896, h: 1120, t: 'Cloud bath', c: 'Forecast: overcast, with bubbles.', a: 'A yellow bathtub overflowing with white cloud in a coral-tiled room with a round window onto blue sky' },
     { f: 'hurricane_eye', w: 1200, h: 800, t: 'Hurricane eye', c: 'A colossal ring of cloud around a soft, sunlit meadow, built from three real photographs.', a: 'A ring of towering cloud encircling a calm green meadow under blue sky' },
     { f: 'village_wave', w: 832, h: 1216, t: 'Rising prices', c: 'The higher houses have the view, and no one can get to them.', a: 'A village of white houses on a slope that curls up and over into the sky' },
-    { f: 'curtain_sea', w: 1088, h: 1440, t: 'Intermission', c: 'The night starts in ten minutes.', a: 'A man in a suit on a sunlit beach looking up at huge red curtains above the sea, parted on a starry night sky' },
     { f: 'zip_field', w: 1088, h: 1440, t: 'Field, half open', c: 'It was getting warm.', a: 'A giant brass zip running through a wheat field, open at the near end to show blue sky and white clouds underneath' },
     { f: 'deadvlei_roses', w: 1088, h: 1440, t: 'Apology', c: 'It came a thousand years late.', a: 'A dead black tree on a round patch of cracked earth, surrounded by a field of red roses, with a bright hole in the clouds above' },
     { f: 'snow_carpet', w: 1088, h: 1440, t: 'Delivery', c: 'Where would you like the winter?', a: 'A thick roll of snow being unrolled like a carpet over a bare brown field' },
@@ -211,14 +209,20 @@ dialog .x{position:absolute;top:12px;right:max(16px,3vw)}
       `<span class="info" aria-hidden="true" style="--n:${x.t.length}">${letters(x.t)}<hr><span class="c">${esc(x.c)}</span></span></a>`;
   };
 
-  // Works: rows of three, words only on hover.
-  document.getElementById('grid').innerHTML = Array.from({ length: Math.ceil(W.length / 3) }, (_, r) =>
-    `<div class="row">${W.slice(r * 3, r * 3 + 3).map((_, c) => photo(r * 3 + c, true, false)).join('')}</div>`).join('');
+  // Works: rows of three, words only on hover; leftover photos join the last rows (a short row would fill the width).
+  const sizes = Array(Math.floor(W.length / 3)).fill(3);
+  for (let i = 1; i <= W.length % 3; i++) sizes[sizes.length - i] += 1;
+  let k0 = 0;
+  document.getElementById('grid').innerHTML = sizes.map(n => {
+    const row = Array.from({ length: n }, (_, c) => photo(k0 + c, true, false)).join('');
+    k0 += n;
+    return `<div class="row">${row}</div>`;
+  }).join('');
 
   // Home: five columns drifting vertically, alternate ones against the others.
   const cols = [
     { d: 82, n: ['moon_corridor', 'hurricane_eye', 'snow_carpet', 'sky_pier'] },
-    { d: 98, n: ['moored_houses', 'curtain_sea', 'tilted_lighthouse', 'sea_wall'] },
+    { d: 98, n: ['tilted_lighthouse', 'cloud_walls', 'sea_wall'] },
     { d: 88, n: ['ice_window', 'cloud_bath', 'aurora_tear', 'hanging_forest'] },
     { d: 104, n: ['sea_well', 'zip_field', 'ocean_boat', 'cavern_lawn'] },
     { d: 92, n: ['deadvlei_roses', 'sky_buttons', 'village_wave', 'escalator'] }
