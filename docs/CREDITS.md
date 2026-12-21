@@ -42,3 +42,4 @@ These pictures start from a public-domain photograph, or borrow only its light, 
 - *Apology*: "[Deadvlei Hiking Trail, Namibia](https://www.rawpixel.com/image/3297244/free-photo-image-desert-cc0-creative-commons)" creator not named: CC0 1.0
 - *Leak*: "[PIXNIO-1094468-aurora borealis](https://commons.wikimedia.org/wiki/File:PIXNIO-1094468-aurora_borealis.jpg)" by Yuliya: CC0 1.0
 - *Next year, sample*, light only: "[Wonders in the Antarctic Sea and Sky](https://images.nasa.gov/details/GSFC_20171208_Archive_e001294)" by NASA (GSFC): public domain (NASA)
+- *Safe harbour*: "[Bernini - Statua della Beata Ludovica Alberoni - Particolare](https://commons.wikimedia.org/wiki/File:Bernini_-_Statua_della_Beata_Ludovica_Alberoni_-_Particolare.jpg)" by Gep: public domain. The sculpture is Bernini's *Blessed Ludovica Albertoni* (1671–74), also public domain.
