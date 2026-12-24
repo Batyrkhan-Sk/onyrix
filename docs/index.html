@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Onyrix</title>
-<meta name="claude:search" content="A two-page gallery website for Onyrix, surreal photographs of impossible places made to look like analog film: a lighthouse leaning into a storm, an ocean hanging in the sky, walls of cloud on a meadow, a moon rising in a flooded corridor, a field with a zip. The home page is a wall of photo columns drifting up and down; the works page is a quiet masonry grid where each picture's title and story appear only on hover; Warm yellow ground, serif titles, film grain.">
+<meta name="claude:search" content="A three-page gallery website for Onyrix, surreal photographs of impossible places made to look like analog film: a lighthouse leaning into a storm, an ocean hanging in the sky, walls of cloud on a meadow, a moon rising in a flooded corridor, a field with a zip. The home page is a wall of photo columns drifting up and down; the works page is a quiet masonry grid where each picture's title and story appear only on hover; the anime page shows epic hand-drawn-looking worlds with colossal creatures in the same grid; Warm yellow ground, serif titles, film grain.">
 <meta name="description" content="Photographs of places that cannot exist: surreal scenes made on a laptop to look like analog film.">
 <meta property="og:title" content="Onyrix: photographs of places that cannot exist">
 <meta property="og:description" content="Surreal scenes made on a laptop to look like analog film.">
@@ -91,6 +91,7 @@ nav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--acc)}
 .tap{display:none}
 @media(hover:none){.ph .info,.hov{display:none}.tap{display:inline}}
 
+.quote .by{display:block;margin-top:6px;font-size:.8em;color:var(--mute)}
 /* works: justified rows, every photo in a row the same height, none cropped */
 .works{--g:clamp(12px,1.8vw,26px);display:grid;gap:var(--g);padding:0 var(--gut) clamp(48px,6vw,96px)}
 .row{display:flex;gap:var(--g)}
@@ -125,6 +126,7 @@ dialog .x{position:absolute;top:12px;right:max(16px,3vw)}
   <a class="mark" href="#home">Onyrix<span>.</span></a>
   <a href="#home" data-to="home">Home</a>
   <a href="#works" data-to="works">Works</a>
+  <a href="#anime" data-to="anime">Anime</a>
 </nav>
 
 <main>
@@ -145,6 +147,14 @@ dialog .x{position:absolute;top:12px;right:max(16px,3vw)}
       <p class="lede">Twenty-six places that shouldn’t be here. <span class="hov">Hover</span><span class="tap">Tap</span> to find out what’s wrong.</p>
     </div>
     <div class="works" id="grid"></div>
+  </section>
+
+  <section data-view="anime">
+    <div class="top">
+      <h1>Anime</h1>
+      <p class="lede quote">“The wind is rising. We must try to live.”<span class="by">The Wind Rises</span></p>
+    </div>
+    <div class="works" id="agrid"></div>
   </section>
 
 </main>
@@ -198,6 +208,15 @@ dialog .x{position:absolute;top:12px;right:max(16px,3vw)}
     { f: 'hanging_forest', w: 800, h: 1200, t: 'Hanging forest', c: 'A forest grows upside down above a ruined abbey.', a: 'A forest hanging upside down in the sky above a ruined abbey' },
     { f: 'cloud_walls', w: 800, h: 1200, t: 'Cloud walls', c: 'Two pillars of cloud stand on the meadow.', a: 'Two towering walls of cloud standing on a green meadow' }
   ];
+  // The anime page has its own list; data-set on each photo tells the viewer which list it belongs to.
+  const A = [
+    { f: 'anime_storm', w: 1088, h: 1440, t: 'Storm warning', c: 'He had waited all summer for some wind.', a: 'Anime film still: a colossal wolf made of black storm cloud and lightning roars over a golden wheat field, while a small boy on a farmhouse roof flies a red kite' },
+    { f: 'anime_king', w: 1088, h: 1440, t: 'Toll bridge', c: 'The king still collects.', a: 'Anime film still: a stone king as tall as the mountains, his face in shadow against the sun, holds an upright sword with a village on its guard; a traveller in a straw hat crosses a rope bridge towards him' },
+    { f: 'anime_desert', w: 1088, h: 1440, t: 'Homecoming', c: 'It remembered the city. Not the people.', a: 'Anime film still: a horned creature kilometres long, a ruined town on its back, roars down at a small wanderer with a red scarf on a broken viaduct in a desert of leaning towers' },
+    { f: 'anime_whale', w: 1088, h: 1440, t: 'Lights out', c: 'She only wanted to see it closer.', a: 'Anime film still: an antlered whale glowing with rows of lights roars between giant fungus-ringed trees over a small girl holding up a flame' },
+    { f: 'anime_wave', w: 1088, h: 1440, t: 'High tide', c: 'Today\'s tide: one, with teeth.', a: 'Anime film still: a serpent made of sea water bursts from a towering wave above a village of stilt houses, where a girl in red stands on the pier with a lantern' },
+    { f: 'anime_stag', w: 1088, h: 1440, t: 'Dry season', c: 'Nobody told him about the fire ban.', a: 'Anime film still: a giant stag made of fire bellows on a burning ridge above a dark pine valley, while a small girl with a white umbrella stands in the river below' }
+  ];
   const by = Object.fromEntries(W.map((x, k) => [x.f, k]));
   const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
 
@@ -213,26 +232,30 @@ dialog .x{position:absolute;top:12px;right:max(16px,3vw)}
   // Shown as WebP: images/thumb (560 px wide) for small tiles, images/w (full size) for big ones and the viewer.
   // The link keeps the full JPEG. vw = the share of the window the tile takes, so the browser picks the size.
   const full = f => `images/w/${f}.webp`;
-  const photo = (k, lazy, quiet, vw) => {
-    const x = W[k];
+  const photo = (k, lazy, quiet, vw, L = W) => {
+    const x = L[k];
     const src = quiet ? `src="images/thumb/${x.f}.webp"`
       : `src="${full(x.f)}" srcset="images/thumb/${x.f}.webp 560w, ${full(x.f)} ${x.w}w" sizes="(max-width:600px) 100vw, ${vw}vw"`;
-    return `<a class="ph" href="images/${x.f}.jpg" data-k="${k}" style="--r:${(x.w / x.h).toFixed(4)}"${quiet ? ' tabindex="-1"' : ''}>` +
+    return `<a class="ph" href="images/${x.f}.jpg" data-k="${k}" data-set="${L === A ? 'a' : 'w'}" style="--r:${(x.w / x.h).toFixed(4)}"${quiet ? ' tabindex="-1"' : ''}>` +
       `<img ${src} width="${x.w}" height="${x.h}" alt="${quiet ? '' : esc(x.a)}"${lazy ? ' loading="lazy"' : ''} decoding="async">` +
       `<span class="info" aria-hidden="true" style="--n:${x.t.length}">${letters(x.t)}<hr><span class="c">${esc(x.c)}</span></span></a>`;
   };
 
-  // Works: rows of three, words only on hover; leftover photos join the last rows (a short row would fill the width).
-  const sizes = Array(Math.floor(W.length / 3)).fill(3);
-  for (let i = 1; i <= W.length % 3; i++) sizes[sizes.length - i] += 1;
-  let k0 = 0;
-  document.getElementById('grid').innerHTML = sizes.map(n => {
-    const ks = Array.from({ length: n }, (_, c) => k0 + c);
-    const sum = ks.reduce((a, k) => a + W[k].w / W[k].h, 0);
-    const row = ks.map(k => photo(k, true, false, Math.ceil(90 * W[k].w / W[k].h / sum))).join('');
-    k0 += n;
-    return `<div class="row">${row}</div>`;
-  }).join('');
+  // Works and Anime: rows of three, words only on hover; leftover photos join the last rows (a short row would fill the width).
+  const rows = (L, id) => {
+    const sizes = Array(Math.floor(L.length / 3)).fill(3);
+    for (let i = 1; i <= L.length % 3; i++) sizes[sizes.length - i] += 1;
+    let k0 = 0;
+    document.getElementById(id).innerHTML = sizes.map(n => {
+      const ks = Array.from({ length: n }, (_, c) => k0 + c);
+      const sum = ks.reduce((a, k) => a + L[k].w / L[k].h, 0);
+      const row = ks.map(k => photo(k, true, false, Math.ceil(90 * L[k].w / L[k].h / sum), L)).join('');
+      k0 += n;
+      return `<div class="row">${row}</div>`;
+    }).join('');
+  };
+  rows(W, 'grid');
+  rows(A, 'agrid');
 
   // Home: five columns drifting vertically, alternate ones against the others.
   const cols = [
@@ -249,7 +272,7 @@ dialog .x{position:absolute;top:12px;right:max(16px,3vw)}
     return `<div class="col"><div class="track" style="--d:${c.d}s">${set}${set}</div></div>`;
   }).join('');
 
-  // Pages: #home, #works.
+  // Pages: #home, #works, #anime.
   const views = [...document.querySelectorAll('[data-view]')];
   const route = () => {
     const want = location.hash.slice(1);
@@ -268,7 +291,7 @@ dialog .x{position:absolute;top:12px;right:max(16px,3vw)}
   const count = o => { if (window.goatcounter && goatcounter.count) goatcounter.count(o); };
   const visit = () => {
     const name = document.querySelector('[data-view].on').dataset.view;
-    count({ path: '/' + name, title: name === 'home' ? 'Home' : 'Works' });
+    count({ path: '/' + name, title: { home: 'Home', works: 'Works', anime: 'Anime' }[name] });
   };
   route();
   if (COUNTER) {
@@ -286,26 +309,27 @@ dialog .x{position:absolute;top:12px;right:max(16px,3vw)}
   const img = document.getElementById('lb-img');
   const cap = document.getElementById('lb-cap');
   const num = document.getElementById('lb-n');
-  let i = 0;
+  let i = 0, L = W;
   const show = k => {
-    i = (k + W.length) % W.length;
-    const x = W[i];
+    i = (k + L.length) % L.length;
+    const x = L[i];
     img.src = full(x.f);
-    for (const d of [1, -1]) new Image().src = full(W[(i + d + W.length) % W.length].f);
+    for (const d of [1, -1]) new Image().src = full(L[(i + d + L.length) % L.length].f);
     img.alt = x.a;
     const b = document.createElement('b');
     b.textContent = x.t;
     cap.replaceChildren(b, x.c);
-    num.textContent = (i + 1) + ' / ' + W.length;
+    num.textContent = (i + 1) + ' / ' + L.length;
   };
   if (lb.showModal) {
     document.addEventListener('click', e => {
       const a = e.target.closest('a.ph');
       if (!a) return;
       e.preventDefault();
+      L = a.dataset.set === 'a' ? A : W;
       show(+a.dataset.k);
       lb.showModal();
-      count({ path: 'photo: ' + W[i].t, title: W[i].t, event: true });
+      count({ path: 'photo: ' + L[i].t, title: L[i].t, event: true });
     });
     document.getElementById('lb-prev').onclick = () => show(i - 1);
     document.getElementById('lb-next').onclick = () => show(i + 1);

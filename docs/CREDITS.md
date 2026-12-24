@@ -37,6 +37,8 @@ The `onyrix-photo` LoRA was trained on about 1,200 CC and public-domain photogra
 ## Made from a text prompt
 These pictures were generated from text prompts with FLUX.2 klein 4B (Black Forest Labs, Apache 2.0), with no source photographs; some of them over 3D sketches made for this project. On the README: *Cavern lawn*, *Sleeping hill*, *Cliff rings* and *Sea wall*. On the website: *Cloud bath*, *Rising prices*, *Cavern lawn*, *Level two*, *Long walk*, *Sea wall*, *Room service*, *Service entrance*, *Night, buttoned*, *Field, half open*, *Delivery*, *Sea view*, *Top floor*, *Whitewash*, *High season*, *Extension*, *Candles*.
 
+On the anime page: *Storm warning*, *Toll bridge*, *Homecoming*, *Lights out*, *High tide* and *Dry season*, drawn by FLUX.2 klein 4B over 3D sketches made for this project, with no source photographs. Creatures, characters and places are original. The page's quote is from *The Wind Rises* (Studio Ghibli, 2013), itself after Paul Valéry.
+
 ## Made from real photographs
 These pictures start from a public-domain photograph, or borrow only its light, and were re-made with FLUX.2 klein 4B.
 - *Apology*: "[Deadvlei Hiking Trail, Namibia](https://www.rawpixel.com/image/3297244/free-photo-image-desert-cc0-creative-commons)" creator not named: CC0 1.0
